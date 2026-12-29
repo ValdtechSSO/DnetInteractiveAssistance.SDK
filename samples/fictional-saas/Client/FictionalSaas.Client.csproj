@@ -1,0 +1,21 @@
+<Project Sdk="NetWasm.Sdk">
+  <!-- SaaS ficticio: consume Dnet.NetWasm y el adaptador opcional como lo haría una aplicación real. Solo datos sintéticos. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>JsModule</OutputType>
+    <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
+    <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
+    <NetWasmTypeNames>false</NetWasmTypeNames>
+    <RootNamespace>FictionalSaas.Client</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi.Browser" />
+    <PackageReference Include="Dnet.NetWasm" />
+    <PackageReference Include="Dnet.NetWasm.Themes" />
+    <ProjectReference Include="../../../src/Dnet.NetWasm.Assistance/Dnet.NetWasm.Assistance.csproj" />
+    <ProjectReference Include="../../../src/InteractiveAssistance.Browser.NetWasm/InteractiveAssistance.Browser.NetWasm.csproj" />
+    <Compile Include="../Shared/BuildInfo.cs" />
+    <NetWasmJavaScriptModule Include="files.mjs" Module="saas.files" />
+    <Content Include="wwwroot\**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

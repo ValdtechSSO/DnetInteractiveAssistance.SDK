@@ -1,0 +1,18 @@
+<div>
+    @if (tab is not null) {
+        <aside class="guide-consent" aria-label="Guía externa de prueba">
+            @if (challenge.Value is not null) {
+                <div>
+                    <p>El asistente local de prueba solicita acceso a esta pestaña durante dos minutos para crear un cliente. Podrá observar controles, resaltarlos y explicar los pasos. Tú introduces los datos y guardas.</p>
+                    <button type="button" @onclick="Approve">Autorizar aquí</button>
+                    <button type="button" @onclick="Deny">Rechazar</button>
+                </div>
+            }
+            @if (challenge.Value is null) {
+                <button type="button" @onclick="Check">Consultar solicitud</button>
+            }
+            <button type="button" @onclick="Revoke">Revocar guía</button>
+            <span role="status">@message.Value</span>
+        </aside>
+    }
+</div>

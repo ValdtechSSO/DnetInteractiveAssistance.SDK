@@ -1,0 +1,17 @@
+<Project Sdk="NetWasm.Sdk">
+  <!-- Ver interop/JS_INTEROP_INVENTORY.md. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>Library</OutputType>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Canal WebSocket y localización de controles en el navegador para apps NetWasm.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi" />
+    <ProjectReference Include="../InteractiveAssistance.Browser/InteractiveAssistance.Browser.csproj" />
+    <ProjectReference Include="../InteractiveAssistance.Transport/InteractiveAssistance.Transport.csproj" />
+    <NwUiAsset Include="../../interop/browser-bridge/websocket.mjs" AssetPath="websocket.mjs" Module="interactiveassistance.websocket" />
+    <NwUiAsset Include="../../interop/browser-bridge/page.mjs" AssetPath="page.mjs" Module="interactiveassistance.page" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+bin/
+obj/
+artifacts/
+TestResults/
+*.binlog
+*.user
+.DS_Store
+.vs/
+# Rutas locales a otros checkouts: nunca se versionan
+Directory.Local.props
+# Clave de OpenAI y conexión a la base de datos: nunca se versionan
+samples/fictional-saas/Server/appsettings.Development.json

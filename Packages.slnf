@@ -1,0 +1,30 @@
+{
+  "solution": {
+    "path": "InteractiveAssistance.slnx",
+    "projects": [
+      "src/Dnet.NetWasm.Assistance/Dnet.NetWasm.Assistance.csproj",
+      "src/InteractiveAssistance.Agent.Abstractions/InteractiveAssistance.Agent.Abstractions.csproj",
+      "src/InteractiveAssistance.Agent.Jev/InteractiveAssistance.Agent.Jev.csproj",
+      "src/InteractiveAssistance.Agent.Model/InteractiveAssistance.Agent.Model.csproj",
+      "src/InteractiveAssistance.Agent.OpenAI/InteractiveAssistance.Agent.OpenAI.csproj",
+      "src/InteractiveAssistance.Agent/InteractiveAssistance.Agent.csproj",
+      "src/InteractiveAssistance.Browser.NetWasm/InteractiveAssistance.Browser.NetWasm.csproj",
+      "src/InteractiveAssistance.Browser/InteractiveAssistance.Browser.csproj",
+      "src/InteractiveAssistance.Core/InteractiveAssistance.Core.csproj",
+      "src/InteractiveAssistance.Dictation/InteractiveAssistance.Dictation.csproj",
+      "src/InteractiveAssistance.Dictation.NetWasm/InteractiveAssistance.Dictation.NetWasm.csproj",
+      "src/InteractiveAssistance.Transcription/InteractiveAssistance.Transcription.csproj",
+      "src/InteractiveAssistance.Transcription.AspNetCore/InteractiveAssistance.Transcription.AspNetCore.csproj",
+      "src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj",
+      "src/InteractiveAssistance.Narration/InteractiveAssistance.Narration.csproj",
+      "src/InteractiveAssistance.Narration.NetWasm/InteractiveAssistance.Narration.NetWasm.csproj",
+      "src/InteractiveAssistance.Narration.AspNetCore/InteractiveAssistance.Narration.AspNetCore.csproj",
+      "src/InteractiveAssistance.Transport/InteractiveAssistance.Transport.csproj",
+      "functional-map/src/FunctionalMap.Contracts/FunctionalMap.Contracts.csproj",
+      "functional-map/src/FunctionalMap.Analyzer/FunctionalMap.Analyzer.csproj",
+      "functional-map/src/FunctionalMap.Postgres/FunctionalMap.Postgres.csproj",
+      "functional-map/src/FunctionalMap.Narration.Postgres/FunctionalMap.Narration.Postgres.csproj",
+      "functional-map/src/FunctionalMap.Cli/FunctionalMap.Cli.csproj"
+    ]
+  }
+}

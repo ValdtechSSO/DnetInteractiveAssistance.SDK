@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "appId": "guided",
+  "locale": "en-US",
+  "views": ["Board", "Editor"],
+  "places": { "/procesos": "Processes" },
+  "tasks": [
+    {
+      "id": "crear-proceso", "title": "Create a process", "aliases": ["new process", "add a process"],
+      "goal": "A process breaks work into steps that always follow the same order.",
+      "steps": [
+        { "action": "Board/templates#2", "explain": "Open the Templates tab." },
+        { "action": "Board/OpenEditor", "canIntroduce": true, "explain": "Select New process.", "when": "Available on the Templates tab." },
+        { "action": "Editor/name", "canIntroduce": true, "explain": "Enter a name for the process." },
+        { "action": "Editor/Urgent", "controlId": "urgent", "explain": "Select Urgent if this process should take priority.", "optional": true },
+        { "action": "Editor/reason", "explain": "Explain why it is urgent.", "when": "Available when you select Urgent." },
+        { "action": "Editor/team", "explain": "Choose the team that will use it." },
+        { "id": "paso", "action": "Editor/AddStep", "explain": "Select Add step." },
+        { "id": "nombre-paso", "action": "Editor/step.Name", "explain": "Describe what happens in this step." },
+        { "action": "Editor/AddStep", "explain": "Select Add step for each additional step.", "optional": true, "repeatFrom": "paso" },
+        { "action": "Editor/dragged", "explain": "To move a step to the top, drag it to the drop area below.", "optional": true, "dropOn": "Editor/MoveFirst" },
+        { "action": "Editor/Save", "explain": "Select Save.", "disabled": "Enter a name and add at least one step." }
+      ],
+      "result": "The process appears in the list."
+    }
+  ],
+  "topics": [
+    { "id": "que-es-activo", "title": "What are active processes", "aliases": ["active processes"], "text": "These processes are running now. You can find them on the Active tab.", "actions": ["Board/templates"] }
+  ],
+  "omitted": [
+    { "action": "Board/Done", "reason": "Closes the editor without saving." },
+    { "action": "Editor/Save#2", "reason": "Pressing Enter works the same way as selecting Save." }
+  ]
+}

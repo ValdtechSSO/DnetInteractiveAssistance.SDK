@@ -1,0 +1,9 @@
+highlight customers.create.open
+explain customers.create.open
+waitForUser
+highlight customers.create.name
+explain customers.create.name
+waitForUser
+highlight customers.create.save
+explain customers.create.save
+waitForUser

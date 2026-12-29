@@ -1,0 +1,28 @@
+<Project Sdk="NetWasm.Sdk">
+  <!-- La app Dnet más pequeña, con el SDK instalado desde sus paquetes. Se compila fuera del repositorio con tests/run-package-consumer.sh, que la mide
+       también con -p:Assistance=false para saber cuánto añade el SDK. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>JsModule</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
+    <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
+    <NetWasmTypeNames>false</NetWasmTypeNames>
+    <Assistance Condition="'$(Assistance)' == ''">true</Assistance>
+    <DefineConstants Condition="'$(Assistance)' == 'true'">$(DefineConstants);ASSISTANCE</DefineConstants>
+    <DefineConstants Condition="'$(Narration)' == 'true'">$(DefineConstants);NARRATION</DefineConstants>
+    <DefineConstants Condition="'$(Dictation)' == 'true'">$(DefineConstants);DICTATION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi.Browser" />
+    <PackageReference Include="Dnet.NetWasm" />
+    <Content Include="wwwroot\**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Assistance)' == 'true'">
+    <PackageReference Include="Dnet.NetWasm.Assistance" />
+    <PackageReference Include="InteractiveAssistance.Browser.NetWasm" />
+    <PackageReference Condition="'$(Narration)' == 'true'" Include="InteractiveAssistance.Narration.NetWasm" />
+    <PackageReference Condition="'$(Dictation)' == 'true'" Include="InteractiveAssistance.Dictation.NetWasm" />
+  </ItemGroup>
+</Project>

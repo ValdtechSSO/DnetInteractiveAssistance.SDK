@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj" />
+    <ProjectReference Include="../../../src/InteractiveAssistance.Agent.OpenAI/InteractiveAssistance.Agent.OpenAI.csproj" />
+    <ProjectReference Include="../../../functional-map/src/FunctionalMap.Postgres/FunctionalMap.Postgres.csproj" />
+    <Compile Include="../Shared/BuildInfo.cs" />
+    <!-- Contiene secretos locales: no debe acabar en lo que se publica. -->
+    <Content Update="appsettings.Development.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+</Project>

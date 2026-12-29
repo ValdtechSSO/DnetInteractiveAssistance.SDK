@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net11.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="../../src/FunctionalMap.Analyzer/FunctionalMap.Analyzer.csproj" />
+    <ProjectReference Include="../../src/FunctionalMap.Postgres/FunctionalMap.Postgres.csproj" />
+    <ProjectReference Include="../../src/FunctionalMap.Narration.Postgres/FunctionalMap.Narration.Postgres.csproj" />
+    <ProjectReference Include="../../../src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj" />
+    <ProjectReference Include="../../../src/InteractiveAssistance.Agent/InteractiveAssistance.Agent.csproj" />
+    <None Include="../../../evaluation/bilingual*.json" Link="evaluation/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

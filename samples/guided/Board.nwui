@@ -1,0 +1,16 @@
+@using Dnet.NetWasm.Components.Button
+@* Lista de procesos. La lógica está en App.cs. *@
+<main>
+    <h1>@text["processes"]</h1>
+    <div role="tablist">
+        <button type="button" role="tab" aria-selected="@(templates.Value ? "false" : "true")" @onclick="() => templates.Value = false">@text["active"]</button>
+        <button type="button" role="tab" aria-selected="@(templates.Value ? "true" : "false")" @onclick="() => templates.Value = true">@text["templates"]</button>
+    </div>
+    @if (templates.Value) {
+        <DnetButton OnClick="@OpenEditor">@text["new"]</DnetButton>
+    }
+    <p id="saved">@saved</p>
+    @if (editing.Value) {
+        @render(new Editor { OnDone = Done }.Render())
+    }
+</main>

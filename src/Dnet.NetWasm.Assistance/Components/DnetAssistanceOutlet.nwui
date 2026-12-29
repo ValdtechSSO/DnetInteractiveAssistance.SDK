@@ -1,0 +1,76 @@
+@using System.Globalization
+@using InteractiveAssistance.Core
+@* Panel, cursor virtual y resaltado. La lógica está en DnetAssistanceOutlet.cs. *@
+<div class="ia-root" @ref="root">
+    @if (service.Visuals.Highlight.Value is not null) {
+        <div @ref="ring" class="ia-highlight" aria-hidden="true" style="@HighlightStyle()"></div>
+    }
+    @if (service.Visuals.Cursor.Value is not null) {
+        <div @ref="cursor" class="ia-cursor" aria-hidden="true" style="@CursorStyle()"></div>
+    }
+    <button @ref="toggle" type="button" class="ia-toggle" aria-expanded="@(open.Value ? "true" : "false")" aria-controls="@panelId" @onclick="Toggle"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 3l2.2 5.8L18 11l-5.8 2.2L10 19l-2.2-5.8L2 11l5.8-2.2z" /><path d="M18.5 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" /></svg>@strings.Open</button>
+    @if (open.Value) {
+        <section @ref="panel" class="@PanelClass()" style="@PanelStyle()" id="@panelId" role="region" aria-label="@strings.Title" @onkeydown="PanelKey">
+            <header class="ia-header">
+                <div class="ia-grip" @onpointerdown="DragStart">
+                    <span class="ia-badge"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 3l2.2 5.8L18 11l-5.8 2.2L10 19l-2.2-5.8L2 11l5.8-2.2z" /><path d="M18.5 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" /></svg></span>
+                    <div class="ia-heading">
+                        <strong>@strings.Title</strong>
+                        <p class="ia-status" role="status">@Status()</p>
+                    </div>
+                    <button @ref="move" type="button" class="ia-move" aria-label="@strings.Move" title="@strings.Move" @onclick="NextCorner" @onkeydown="MoveKey">⠿</button>
+                </div>
+                @if (spot.Value is not null) {
+                    <button type="button" class="ia-auto" aria-label="@strings.PlaceAutomatically" title="@strings.PlaceAutomatically" @onclick="PlaceAutomatically">↺</button>
+                }
+                <button type="button" class="ia-close" aria-label="@strings.Close" @onclick="Toggle">×</button>
+            </header>
+            @if (service.Voice is not null) {
+                <div class="ia-voice" role="group" aria-label="@VoiceLabel("Narración", "Narration")">
+                    <span class="ia-sr" role="status">@VoiceAnnouncement()</span>
+                    <button type="button" class="ia-speak" aria-pressed="@(VoiceOn() ? "true" : "false")" @onclick="ToggleVoice">@(VoiceOn() ? VoiceLabel("Silenciar", "Mute") : VoiceLabel("Activar voz", "Enable voice"))</button>
+                    @if (VoiceOn()) {
+                        <div class="ia-sound-controls">
+                            <button type="button" class="ia-repeat" @onclick="RepeatVoice">@ReplayLabel()</button>
+                            <button type="button" class="ia-volume" aria-label="@(VoiceLabel("Volumen ", "Volume ") + Volume())" @onclick="CycleVolume">@Volume()</button>
+                            <button type="button" class="ia-speed" aria-label="@(VoiceLabel("Velocidad ", "Speed ") + Speed())" @onclick="CycleSpeed">@Speed()</button>
+                        </div>
+                    }
+                </div>
+            }
+            <div class="ia-log" role="log" aria-live="@(VoiceOn() ? "off" : "polite")" tabindex="0" aria-label="@strings.Title">
+                <div class="ia-lines">
+                    @if (service.Entries.Value.Count == 0) {
+                        <p class="ia-agent">@strings.Welcome</p>
+                    }
+                    @foreach (var entry in service.Entries) {
+                        <p @key="entry.Id" data-ia-entry="@entry.Id.ToString()" class="@(entry.FromUser ? "ia-user" : "ia-agent")">@if (entry.FromUser) {<span class="ia-sr">@strings.You </span>}@entry.Text</p>
+                    }
+                </div>
+            </div>
+            @render(service.Dictation?.Content)
+            @if (question.Value.Length > 0 && service.Validation(question.Value) is not null) {
+                <div class="ia-validation" role="alert">@(service.Validation(question.Value) ?? "")</div>
+            }
+            <div class="ia-ask">
+                <input @ref="input" type="text" class="ia-input" aria-label="@strings.Placeholder" placeholder="@strings.Placeholder" @bind="question" @oninput="Edited" @onkeydown="InputKey" />
+                <button type="button" class="ia-send" aria-label="@strings.Send" title="@strings.Send" @onclick="Ask">
+                    <svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M13.2 5.2l-1.4 1.4 4.4 4.4H4v2h12.2l-4.4 4.4 1.4 1.4L20 12z" /></svg>
+                </button>
+            </div>
+            @if (Running()) {
+                <div class="ia-controls">
+                    @if (service.Visuals.Highlight.Value is not null) {
+                        <button type="button" class="ia-goto" @onclick="GoToControl">@strings.GoToControl</button>
+                    }
+                    @if (service.State.Value == SessionState.WaitingForUser) {
+                        <button type="button" class="ia-next" @onclick="service.SkipStep">@strings.Next</button>
+                    }
+                    <button type="button" class="ia-pause" @onclick="PauseOrResume">@(service.State.Value == SessionState.Paused ? strings.Resume : strings.Pause)</button>
+                    <button type="button" class="ia-stop" @onclick="Stop">@strings.Stop</button>
+                </div>
+            }
+            <p class="ia-note">@strings.Note</p>
+        </section>
+    }
+</div>

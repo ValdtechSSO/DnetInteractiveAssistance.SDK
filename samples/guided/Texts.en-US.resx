@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="active"><value>Active</value></data>
+  <data name="templates"><value>Templates</value></data>
+  <data name="new"><value>New process</value></data>
+  <data name="cancel"><value>Cancel</value></data>
+  <data name="accept"><value>OK</value></data>
+  <data name="save"><value>Save</value></data>
+  <data name="processes"><value>Processes</value></data>
+  <data name="edit"><value>Edit process</value></data>
+  <data name="details"><value>Details</value></data>
+  <data name="name"><value>Name</value></data>
+  <data name="reason"><value>Reason</value></data>
+  <data name="urgent"><value>Urgent</value></data>
+  <data name="team"><value>Team</value></data>
+  <data name="steps"><value>Steps</value></data>
+  <data name="add"><value>Add step</value></data>
+  <data name="drop"><value>Drop here to move to the top</value></data>
+  <data name="home"><value>Home</value></data>
+  <data name="choose"><value>Choose a section.</value></data>
+</root>

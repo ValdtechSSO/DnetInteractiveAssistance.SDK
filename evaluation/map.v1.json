@@ -1,0 +1,25 @@
+{
+  "note": "Etiquetado a mano leyendo samples/fictional-saas/Client, no copiando la salida del extractor. Un efecto es algo que provoca el control, directamente o a través de sus llamadas.",
+  "targets": ["app.shell/navigation.open", "app.shell/navigation.home", "app.shell/navigation.sales", "app.shell/navigation.customers", "customers.list/customers.create.open", "customers.create.dialog/customers.create.name", "customers.create.dialog/customers.create.email", "customers.create.dialog/customers.create.save", "customers.list/customers.grid", "customers.list/customers.detail.open", "customers.list/customers.import.open", "customers.import.dialog/customers.import.choose", "customers.import.preview/customers.import.confirm"],
+  "effects": [
+    { "target": "app.shell/navigation.home", "effect": "route:/", "certainty": "Static" },
+    { "target": "app.shell/navigation.customers", "effect": "route:/customers", "certainty": "Static" },
+    { "target": "customers.list/customers.create.open", "effect": "scope:customers.create.dialog", "certainty": "Static" },
+    { "target": "customers.list/customers.create.open", "effect": "endpoint:GET /api/customers", "certainty": "Conditional", "why": "Solo cuando se cierra el diálogo." },
+    { "target": "customers.list/customers.create.open", "effect": "action:customers.create.open", "certainty": "Static" },
+    { "target": "customers.create.dialog/customers.create.save", "effect": "endpoint:POST /api/customers", "certainty": "Static" },
+    { "target": "customers.create.dialog/customers.create.save", "effect": "action:customers.create.demo-save", "certainty": "Conditional", "why": "Solo en el entorno de demostración." },
+    { "target": "customers.create.dialog/customers.create.save", "effect": "endpoint:GET /api/customers", "certainty": "Conditional", "why": "Al guardar bien se cierra el diálogo y la lista se recarga." },
+    { "target": "customers.list/customers.detail.open", "effect": "scope:customers.detail.dialog", "certainty": "Static" },
+    { "target": "customers.list/customers.import.open", "effect": "scope:customers.import.dialog", "certainty": "Static" },
+    { "target": "customers.list/customers.import.open", "effect": "endpoint:GET /api/customers", "certainty": "Conditional", "why": "Solo cuando termina una importación." },
+    { "target": "customers.import.dialog/customers.import.choose", "effect": "scope:customers.import.preview", "certainty": "Conditional", "why": "Solo si el usuario elige un archivo y se puede leer." },
+    { "target": "customers.import.preview/customers.import.confirm", "effect": "endpoint:POST /api/customers/import", "certainty": "Static" },
+    { "target": "customers.import.preview/customers.import.confirm", "effect": "endpoint:GET /api/customers", "certainty": "Conditional", "why": "Al importar bien se recarga la lista." }
+  ],
+  "features": [
+    { "id": "customers.create", "steps": ["app.shell/navigation.customers", "customers.list/customers.create.open", "customers.create.dialog/customers.create.name", "customers.create.dialog/customers.create.save"] },
+    { "id": "customers.detail", "steps": ["app.shell/navigation.customers", "customers.list/customers.grid"] },
+    { "id": "customers.import", "steps": ["app.shell/navigation.customers", "customers.list/customers.import.open", "customers.import.dialog/customers.import.choose"] }
+  ]
+}

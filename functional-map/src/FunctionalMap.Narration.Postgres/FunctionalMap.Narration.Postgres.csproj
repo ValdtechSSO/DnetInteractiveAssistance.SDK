@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>InteractiveAssistance.FunctionalMap.Narration.Postgres</PackageId>
+    <Description>Publicación opcional de manifiestos de narración por snapshot en PostgreSQL.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FunctionalMap.Postgres/FunctionalMap.Postgres.csproj" />
+    <ProjectReference Include="../../../src/InteractiveAssistance.Narration/InteractiveAssistance.Narration.csproj" />
+    <EmbeddedResource Include="narration.sql" LogicalName="narration.sql" />
+  </ItemGroup>
+</Project>

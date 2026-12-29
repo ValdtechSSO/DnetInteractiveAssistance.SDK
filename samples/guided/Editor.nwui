@@ -1,0 +1,25 @@
+@using Dnet.NetWasm.Components.Form
+@* Editor de un proceso: datos y pasos que se añaden, se ordenan y se quitan. *@
+<Frame Title="@text["edit"]" OnCancel="@(() => OnDone?.Invoke(null))" OnAccept="@Save" AcceptText="@text["save"]" AcceptDisabled="@(name.Value.Trim().Length == 0 || steps.Value.Count == 0)">
+    <form @onsubmit="Save">
+        <section>
+            <h3>@text["details"]</h3>
+            <DnetFormField Label="@text["name"]" IsRequired="@true"><DnetInputText Value="@name" ImmediateResponse="@true" /></DnetFormField>
+            @if (urgent.Value) {
+                <DnetFormField Label="@text["reason"]"><DnetInputText Value="@reason" /></DnetFormField>
+            }
+            <label><input type="checkbox" @bind="urgent" />@text["urgent"]</label>
+            <DnetFormField Label="@text["team"]">@render(TeamSelect())</DnetFormField>
+        </section>
+        <section>
+            <h3>@text["steps"]</h3>
+            @foreach (var step in steps) {
+                <div class="step" draggable="true" @ondragstart="() => dragged = step">
+                    <DnetFormField Label="@text["name"]"><DnetInputText Value="@step.Name" /></DnetFormField>
+                </div>
+            }
+            <button type="button" @onclick="AddStep">@text["add"]</button>
+            <div class="first" @ondragover="() => { }" @ondragover:preventDefault @ondrop="MoveFirst" @ondrop:preventDefault>@text["drop"]</div>
+        </section>
+    </form>
+</Frame>

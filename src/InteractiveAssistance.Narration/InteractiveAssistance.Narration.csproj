@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Generación de narraciones aprobadas y almacenamiento privado de clips en el servidor.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="NarrationReview.html" LogicalName="NarrationReview.html" />
+    <InternalsVisibleTo Include="Integration.Tests" />
+    <ProjectReference Include="../InteractiveAssistance.Agent.Abstractions/InteractiveAssistance.Agent.Abstractions.csproj" />
+    <ProjectReference Include="../InteractiveAssistance.Host/InteractiveAssistance.Host.csproj" />
+  </ItemGroup>
+</Project>

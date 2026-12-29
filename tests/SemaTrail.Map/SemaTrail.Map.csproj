@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile only the build analyzer, without the optional model interpreter. -->
+    <Compile Include="../../functional-map/src/FunctionalMap.Analyzer/*.cs"
+             Exclude="../../functional-map/src/FunctionalMap.Analyzer/FeatureInterpreter.cs" />
+    <Compile Include="../../samples/fictional-saas/Shared/BuildInfo.cs" />
+    <PackageReference Include="Microsoft.Build.Locator" />
+    <PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" />
+    <ProjectReference Include="../../functional-map/src/FunctionalMap.Contracts/FunctionalMap.Contracts.csproj" />
+  </ItemGroup>
+</Project>

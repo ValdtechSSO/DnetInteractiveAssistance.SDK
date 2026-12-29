@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>InteractiveAssistance.FunctionalMap.Contracts</PackageId>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Description>Grafo técnico, evidencias y catálogo versionado. Sin Roslyn ni base de datos.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/InteractiveAssistance.Agent.Abstractions/InteractiveAssistance.Agent.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

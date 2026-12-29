@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "appId": "guided",
+  "locale": "es-ES",
+  "views": ["Board", "Editor"],
+  "places": { "/procesos": "Procesos" },
+  "tasks": [
+    {
+      "id": "crear-proceso", "title": "Crear un proceso", "aliases": ["nuevo proceso", "añadir un proceso"],
+      "goal": "Un proceso reparte un trabajo en pasos que se hacen siempre en el mismo orden.",
+      "steps": [
+        { "action": "Board/templates#2", "explain": "Abre la pestaña «Plantillas»." },
+        { "action": "Board/OpenEditor", "canIntroduce": true, "explain": "Pulsa «Nuevo proceso».", "when": "Aparece en la pestaña «Plantillas»." },
+        { "action": "Editor/name", "canIntroduce": true, "explain": "Escribe el nombre del proceso." },
+        { "action": "Editor/Urgente", "controlId": "urgent", "explain": "Marca «Urgente» si tiene que adelantar a los demás.", "optional": true },
+        { "action": "Editor/reason", "explain": "Explica por qué es urgente.", "when": "Aparece al marcar «Urgente»." },
+        { "action": "Editor/team", "explain": "Elige el equipo que lo usará." },
+        { "id": "paso", "action": "Editor/AddStep", "explain": "Pulsa «Añadir paso»." },
+        { "id": "nombre-paso", "action": "Editor/step.Name", "explain": "Escribe qué se hace en ese paso." },
+        { "action": "Editor/AddStep", "explain": "Pulsa «Añadir paso» por cada paso más.", "optional": true, "repeatFrom": "paso" },
+        { "action": "Editor/dragged", "explain": "Para cambiar el orden, arrastra un paso hasta la zona de abajo y pasará a ser el primero.", "optional": true, "dropOn": "Editor/MoveFirst" },
+        { "action": "Editor/Save", "explain": "Pulsa «Guardar».", "disabled": "Hacen falta un nombre y al menos un paso." }
+      ],
+      "result": "El proceso aparece en la lista."
+    }
+  ],
+  "topics": [
+    { "id": "que-es-activo", "title": "Qué son los procesos activos", "aliases": ["procesos activos"], "text": "Los que están en marcha en este momento. Se ven en la pestaña «Activos».", "actions": ["Board/templates"] }
+  ],
+  "omitted": [
+    { "action": "Board/Done", "reason": "Cierra el editor sin guardar." },
+    { "action": "Editor/Save#2", "reason": "Pulsar Intro hace lo mismo que «Guardar»." }
+  ]
+}

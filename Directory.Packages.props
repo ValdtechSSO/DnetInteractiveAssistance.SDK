@@ -1,0 +1,29 @@
+<Project>
+  <ItemGroup Condition="'$(DnetNetWasmVersion)' != ''">
+    <!-- La versión con el hook de asistencia aún no está publicada: tools/pack-dnet.sh la crea y escribe Directory.Local.props. -->
+    <PackageVersion Include="Dnet.NetWasm" Version="[$(DnetNetWasmVersion), 0.2.0-0)" />
+    <PackageVersion Include="Dnet.NetWasm.Themes" Version="[$(DnetNetWasmVersion)]" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageVersion Include="SemaTrail.Contracts" Version="[0.7.0-preview.1]" />
+    <!-- Las bibliotecas admiten el mismo rango de NwUi que Dnet.NetWasm; se compilan y prueban con la primera versión. -->
+    <PackageVersion Include="NwUi" Version="[0.22.0, 0.23.0)" />
+    <PackageVersion Include="NwUi.Browser" Version="[0.22.0]" />
+    <PackageVersion Include="NwUi.Testing" Version="[0.22.0]" />
+    <PackageVersion Include="Deque.AxeCore.Playwright" Version="4.14.0" />
+    <PackageVersion Include="Microsoft.Playwright" Version="1.61.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.0" />
+    <PackageVersion Include="OpenAI" Version="2.15.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Build.Locator" Version="1.11.2" />
+    <PackageVersion Include="Microsoft.Build.Framework" Version="17.11.48" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.9.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.9.0" />
+    <PackageVersion Include="Npgsql" Version="10.0.4" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.1" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.1" />
+  </ItemGroup>
+</Project>

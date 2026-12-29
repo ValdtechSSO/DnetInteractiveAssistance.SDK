@@ -1,0 +1,15 @@
+@using Dnet.NetWasm.Components.Button
+@using Dnet.NetWasm.Components.Checkbox
+@* <DnetButton OnClick="@Create"> en un comentario no es un control. *@
+<section>
+    <DnetButton OnClick="@Create" title="@(Count.Value > 0 ? "a > b" : "<DnetButton>")">Continuar</DnetButton>
+    @if (Count.Value > 1) {
+        <DnetButton OnClick="@Create">Continuar</DnetButton>
+    }
+    <DnetButton
+        OnClick="@(() => { Create(); Remove(1); })">Continuar</DnetButton>
+    @foreach (var row in Rows) {
+        <DnetButton OnClick="@(() => Remove(row))">Quitar</DnetButton>
+    }
+    <DnetInputCheckbox>Avisar</DnetInputCheckbox>
+</section>

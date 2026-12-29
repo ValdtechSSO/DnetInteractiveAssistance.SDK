@@ -1,0 +1,20 @@
+<Project Sdk="NetWasm.Sdk">
+  <!-- Una app que no lleva nada del SDK: la ayuda se carga aparte y sale de su código y de guia.json (docs/guides.md). La prueba tests/run-guide.sh. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>JsModule</OutputType>
+    <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
+    <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
+    <NetWasmTypeNames>false</NetWasmTypeNames>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- FunctionalMap lee los rótulos del disco. NetWasm usa Texts sin ensamblados satélite. -->
+    <EmbeddedResource Remove="Texts*.resx" />
+    <PackageReference Include="NwUi.Browser" />
+    <PackageReference Include="Dnet.NetWasm" />
+    <PackageReference Include="Dnet.NetWasm.Themes" />
+    <Content Include="wwwroot\**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Cada elemento dice de qué pantalla es. -->
+    <AdditionalFiles Update="**\*.nwui" NwUiElementAttributes="data-ia-view=&quot;%(Filename)&quot;" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,51 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InteractiveAssistance.Core/InteractiveAssistance.Core.csproj" />
+    <Project Path="src/InteractiveAssistance.Dictation/InteractiveAssistance.Dictation.csproj" />
+    <Project Path="src/InteractiveAssistance.Dictation.NetWasm/InteractiveAssistance.Dictation.NetWasm.csproj" />
+    <Project Path="src/InteractiveAssistance.Transcription/InteractiveAssistance.Transcription.csproj" />
+    <Project Path="src/InteractiveAssistance.Transcription.AspNetCore/InteractiveAssistance.Transcription.AspNetCore.csproj" />
+    <Project Path="src/InteractiveAssistance.Transport/InteractiveAssistance.Transport.csproj" />
+    <Project Path="src/InteractiveAssistance.Browser/InteractiveAssistance.Browser.csproj" />
+    <Project Path="src/InteractiveAssistance.Browser.NetWasm/InteractiveAssistance.Browser.NetWasm.csproj" />
+    <Project Path="src/InteractiveAssistance.Agent.Abstractions/InteractiveAssistance.Agent.Abstractions.csproj" />
+    <Project Path="src/InteractiveAssistance.Agent/InteractiveAssistance.Agent.csproj" />
+    <Project Path="src/InteractiveAssistance.Agent.Jev/InteractiveAssistance.Agent.Jev.csproj" />
+    <Project Path="src/InteractiveAssistance.Agent.Model/InteractiveAssistance.Agent.Model.csproj" />
+    <Project Path="src/InteractiveAssistance.Agent.OpenAI/InteractiveAssistance.Agent.OpenAI.csproj" />
+    <Project Path="src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj" />
+    <Project Path="src/InteractiveAssistance.Narration/InteractiveAssistance.Narration.csproj" />
+    <Project Path="src/InteractiveAssistance.Narration.NetWasm/InteractiveAssistance.Narration.NetWasm.csproj" />
+    <Project Path="src/InteractiveAssistance.Narration.AspNetCore/InteractiveAssistance.Narration.AspNetCore.csproj" />
+    <Project Path="src/Dnet.NetWasm.Assistance/Dnet.NetWasm.Assistance.csproj" />
+  </Folder>
+  <Folder Name="/functional-map/">
+    <Project Path="functional-map/src/FunctionalMap.Contracts/FunctionalMap.Contracts.csproj" />
+    <Project Path="functional-map/src/FunctionalMap.Analyzer/FunctionalMap.Analyzer.csproj" />
+    <Project Path="functional-map/src/FunctionalMap.Postgres/FunctionalMap.Postgres.csproj" />
+    <Project Path="functional-map/src/FunctionalMap.Narration.Postgres/FunctionalMap.Narration.Postgres.csproj" />
+    <Project Path="functional-map/src/FunctionalMap.Cli/FunctionalMap.Cli.csproj" />
+    <Project Path="functional-map/tests/FunctionalMap.Tests/FunctionalMap.Tests.csproj" />
+  </Folder>
+  <Folder Name="/evaluation/">
+    <Project Path="evaluation/AssistanceEval/AssistanceEval.csproj" />
+    <Project Path="evaluation/DictationEval/DictationEval.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/media-reference/MediaReference.csproj" />
+    <Project Path="samples/fictional-saas/Client/FictionalSaas.Client.csproj" />
+    <Project Path="samples/fictional-saas/Server/FictionalSaas.Server.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/local-host/LocalHost.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Protocol.Tests/Protocol.Tests.csproj" />
+    <Project Path="tests/Core.Tests/Core.Tests.csproj" />
+    <Project Path="tests/Integration.Tests/Integration.Tests.csproj" />
+    <Project Path="tests/DnetAdapter.Tests/DnetAdapter.Tests.csproj" />
+    <Project Path="tests/E2E.Tests/E2E.Tests.csproj" />
+    <Project Path="tests/Net.Conformance/Net.Conformance.csproj" />
+    <Project Path="tests/Wasm.Conformance/Wasm.Conformance.csproj" />
+  </Folder>
+</Solution>

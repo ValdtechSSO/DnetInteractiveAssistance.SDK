@@ -1,0 +1,14 @@
+@using Dnet.NetWasm.Components.Button
+@* Marco común de los paneles, con sus botones al pie. *@
+<div role="dialog" aria-label="@Title.Value" class="frame">
+    <h2>@Title</h2>
+    <div>@render(ChildContent)</div>
+    <footer>
+        @if (OnCancel is not null) {
+            <DnetButton OnClick="@OnCancel">@text["cancel"]</DnetButton>
+        }
+        @if (OnAccept is not null) {
+            <DnetButton OnClick="@OnAccept" disabled="@AcceptDisabled.Value">@(AcceptText.Value ?? text["accept"])</DnetButton>
+        }
+    </footer>
+</div>

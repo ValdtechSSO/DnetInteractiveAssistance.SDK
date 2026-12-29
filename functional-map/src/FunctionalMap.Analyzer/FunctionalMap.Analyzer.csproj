@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Herramienta offline. Ningún paquete cliente ni el host la referencian. -->
+  <PropertyGroup><TargetFramework>net11.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Build.Locator" />
+    <PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" />
+    <ProjectReference Include="../FunctionalMap.Contracts/FunctionalMap.Contracts.csproj" />
+    <ProjectReference Include="../../../src/InteractiveAssistance.Agent.Model/InteractiveAssistance.Agent.Model.csproj" />
+    <InternalsVisibleTo Include="FunctionalMap.Tests" />
+  </ItemGroup>
+</Project>

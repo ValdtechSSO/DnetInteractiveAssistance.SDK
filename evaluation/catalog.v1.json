@@ -1,0 +1,24 @@
+{
+  "note": "Catálogo sintético para evaluar la comprensión de peticiones. No describe ningún producto real ni sale del código del ejemplo.",
+  "features": [
+    { "id": "customers.create", "title": "Crear cliente", "aliases": ["añadir cliente", "dar alta cliente", "nuevo cliente", "registrar cliente"], "facts": [
+      { "id": "customers.name.required", "terms": ["nombre obligatorio"], "statement": "Sí, «Nombre» es obligatorio." },
+      { "id": "customers.email.required", "terms": ["correo obligatorio"], "statement": "El formulario no marca «Correo» como obligatorio." },
+      { "id": "customers.taxid.format", "terms": ["formato nif"], "statement": "El NIF se escribe sin guiones ni espacios." } ] },
+    { "id": "customers.edit", "title": "Editar cliente", "aliases": ["modificar cliente", "cambiar datos cliente"] },
+    { "id": "customers.delete", "title": "Eliminar cliente", "aliases": ["borrar cliente", "quitar cliente"], "capability": "customers.delete" },
+    { "id": "customers.import", "title": "Importar clientes", "aliases": ["cargar clientes", "subir clientes"] },
+    { "id": "customers.export", "title": "Exportar clientes", "aliases": ["descargar clientes"] },
+    { "id": "invoices.create", "title": "Crear factura", "aliases": ["nueva factura", "emitir factura"], "facts": [
+      { "id": "invoices.due.default", "terms": ["vencimiento defecto"], "statement": "Si no se indica otra cosa, la factura vence a los 30 días." },
+      { "id": "invoices.number.auto", "terms": ["numero automatico"], "statement": "El número de factura se asigna al emitirla." } ] },
+    { "id": "invoices.cancel", "title": "Anular factura", "aliases": ["cancelar factura"], "capability": "invoices.cancel" },
+    { "id": "invoices.send", "title": "Enviar factura por correo", "aliases": ["mandar factura"] },
+    { "id": "payments.register", "title": "Registrar cobro", "aliases": ["anotar pago", "marcar factura pagada"] },
+    { "id": "cash.close", "title": "Cerrar caja", "aliases": ["cierre de caja", "cuadrar caja"] },
+    { "id": "tickets.create", "title": "Abrir incidencia", "aliases": ["nueva incidencia", "reportar problema"] },
+    { "id": "tickets.close", "title": "Cerrar incidencia", "aliases": ["resolver incidencia"] },
+    { "id": "users.invite", "title": "Invitar usuario", "aliases": ["dar alta usuario", "nuevo usuario"], "capability": "users.manage" },
+    { "id": "account.password", "title": "Cambiar contraseña", "aliases": ["restablecer contraseña"] }
+  ]
+}

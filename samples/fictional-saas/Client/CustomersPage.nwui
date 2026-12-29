@@ -1,0 +1,12 @@
+@using Dnet.NetWasm.Components.Button
+@* Lista de clientes. La lógica está en CustomersPage.cs. *@
+<section>
+    <h1>Clientes</h1>
+    <div class="toolbar">
+        <DnetButton OnClick="@OpenEditor" Assistance="@(new() { Id = "customers.create.open", Label = () => "Nuevo cliente", ActionId = "customers.create.open" })" id="customer-new">Nuevo cliente</DnetButton>
+        <DnetButton OnClick="@OpenImport" Assistance="@(new() { Id = "customers.import.open", Label = () => "Importar clientes" })" id="customer-import">Importar clientes</DnetButton>
+    </div>
+    <div id="customer-list" class="customer-grid">
+        @render(CustomerGrid())
+    </div>
+</section>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Cliente de sesión que conecta el motor con un canal.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../InteractiveAssistance.Core/InteractiveAssistance.Core.csproj" />
+    <ProjectReference Include="../InteractiveAssistance.Transport/InteractiveAssistance.Transport.csproj" />
+  </ItemGroup>
+</Project>

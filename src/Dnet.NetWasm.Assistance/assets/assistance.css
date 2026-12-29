@@ -1,0 +1,103 @@
+/* Capa de asistencia. La aplicación pone su marca con .ia-root { --ia-accent: … }: de ese color salen los demás. La letra es la suya. */
+.ia-root { --ia-accent: #4f46e5; --ia-fill: var(--ia-accent); --ia-fill-deep: color-mix(in srgb, var(--ia-fill) 55%, #0b0b45); --ia-on-fill: #fff; --ia-surface: #fff; --ia-canvas: #f3f4f9; --ia-text: #1c1b22; --ia-muted: #5f5d6b; --ia-border: #d8d9e6;
+  --ia-gradient: linear-gradient(120deg, var(--ia-fill), var(--ia-fill-deep)); --ia-edge: rgb(15 15 50 / 8%); --ia-shadow: 0 1px 2px rgb(15 15 50 / 10%); font-size: 14px; line-height: 1.5; font-family: var(--ia-font, inherit); }
+@media (prefers-color-scheme: dark) { .ia-root { --ia-accent: #a5a0ff; --ia-fill: color-mix(in srgb, var(--ia-accent) 55%, #000); --ia-edge: rgb(255 255 255 / 16%); --ia-surface: #24232b; --ia-canvas: #1a1920; --ia-text: #f1f0f5; --ia-muted: #b5b2c2; --ia-border: #45434f; } }
+/* El color claro de la marca, oscurecido para llevar texto blanco sin perder el tono. */
+@media (prefers-color-scheme: dark) { @supports (color: oklch(from red l c h)) { .ia-root { --ia-fill: oklch(from var(--ia-accent) 0.5 c h); } } }
+/* Señalan sin recibir el puntero: el usuario siempre pulsa el control real. */
+.ia-highlight, .ia-cursor { position: fixed; pointer-events: none; z-index: 2147483000; }
+.ia-highlight { border: 3px solid var(--ia-accent); border-radius: 10px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ia-accent) 25%, transparent); }
+/* Si un contenedor con scroll recorta el control, no se señala lo que haya encima. position-visibility solo actúa si el elemento usa
+   anchor(): se multiplica por cero porque la posición exacta la da transform. El navegador le suma además su propia
+   compensación de scroll; DnetAssistanceVisuals la mide y la corrige. Tiene que anclarse en los dos ejes: con uno solo, Chromium informa en
+   el otro de una compensación que no dibuja. Sin soporte, el resaltado simplemente se sigue mostrando. */
+[data-ia-target] { anchor-name: --ia-target; }
+.ia-highlight, .ia-cursor { left: 0; top: 0; }
+@supports (position-visibility: anchors-visible) { .ia-highlight, .ia-cursor { position-anchor: --ia-target; position-visibility: anchors-visible; left: calc(anchor(left, 0px) * 0); top: calc(anchor(top, 0px) * 0); } }
+/* El borde claro lo distingue de un control del mismo color. */
+.ia-cursor { width: 24px; height: 24px; filter: drop-shadow(0 0 1px var(--ia-surface)) drop-shadow(0 0 1px var(--ia-surface)) drop-shadow(0 1px 3px rgb(0 0 0 / 50%)); transition: transform 0ms ease-in-out; }
+.ia-cursor::before { content: ""; display: block; width: 100%; height: 100%; background: var(--ia-accent); clip-path: polygon(0 0, 100% 42%, 56% 56%, 42% 100%); }
+.ia-toggle, .ia-panel { position: fixed; right: 20px; z-index: 2147483001; }
+/* La app puede llevarlo a otra esquina si tapa algo suyo. Con el panel abierto sobra: se cierra desde el propio panel. */
+.ia-toggle[aria-expanded="true"] { visibility: hidden; }
+.ia-toggle { left: var(--ia-toggle-left, auto); right: var(--ia-toggle-right, 20px); bottom: 20px; display: flex; gap: 8px; align-items: center; padding: 11px 18px 11px 14px; border: 1px solid transparent; border-radius: 999px; background: var(--ia-gradient) border-box; color: var(--ia-on-fill); font: inherit; font-weight: 600; box-shadow: 0 6px 18px rgb(15 15 50 / 28%); cursor: pointer; }
+.ia-panel { bottom: 76px; width: min(360px, calc(100vw - 40px)); --ia-max-height: min(480px, calc(100vh - 110px)); max-height: var(--ia-max-height); display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;
+  background: var(--ia-surface) padding-box; color: var(--ia-text); border: 1px solid transparent; border-radius: 20px; box-shadow: 0 0 0 1px var(--ia-edge), 0 18px 48px rgb(15 15 50 / 26%); }
+.ia-panel-top { bottom: auto; top: 20px; }
+/* El control señalado ha desplegado su lista: todo vuelve al cerrarla. En un móvil la lista puede tapar el control. */
+.ia-away, .ia-root:has(.ia-away) :is(.ia-highlight, .ia-cursor) { visibility: hidden; }
+/* Compacto: el control señalado no deja sitio para la conversación entera. */
+.ia-panel.ia-compact { max-height: 150px; bottom: 10px; }
+.ia-panel.ia-compact.ia-panel-top { bottom: auto; top: 10px; }
+.ia-compact .ia-header, .ia-compact .ia-ask, .ia-compact .ia-note, .ia-compact .ia-log p:not(:last-child) { display: none; }
+.ia-compact .ia-log { min-height: 0; padding: 6px 8px; flex-direction: column; }
+/* Los cuatro botones caben en una línea; en dos taparían la explicación. */
+.ia-compact .ia-controls { gap: 5px; padding: 4px 8px 6px; }
+.ia-panel.ia-compact .ia-controls button { padding: 5px 9px; }
+.ia-header, .ia-ask, .ia-controls { display: flex; gap: 8px; align-items: center; flex: none; }
+.ia-header { gap: 4px; padding: 14px 12px 14px 16px; background: var(--ia-gradient); color: var(--ia-on-fill); }
+/* Se arrastra desde aquí. touch-action evita que el navegador se quede el gesto para desplazar la página. */
+.ia-grip { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ia-grip:active { cursor: grabbing; }
+.ia-heading { flex: 1; min-width: 0; line-height: 1.3; }
+.ia-heading strong { display: block; font-size: 16px; }
+.ia-status { margin: 1px 0 0; font-size: 12px; }
+.ia-icon { display: block; flex: none; width: 20px; height: 20px; fill: currentColor; }
+.ia-badge { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%; background: rgb(255 255 255 / 14%); }
+/* Invertido, el scroll empieza al final y sigue a cada mensaje nuevo; ia-lines conserva el orden. */
+.ia-log { flex: 0 1 auto; min-height: 3em; padding: 14px; overflow-y: auto; display: flex; flex-direction: column-reverse; background: var(--ia-canvas); }
+.ia-lines { display: flex; flex-direction: column; gap: 10px; }
+.ia-log p { max-width: 86%; margin: 0; padding: 9px 13px; box-sizing: border-box; border: 1px solid transparent; border-radius: 16px; overflow-wrap: anywhere; box-shadow: var(--ia-shadow); }
+.ia-log .ia-agent { align-self: flex-start; background: var(--ia-surface); border-bottom-left-radius: 5px; }
+.ia-log .ia-user { align-self: flex-end; background: var(--ia-gradient) border-box; color: var(--ia-on-fill); border-bottom-right-radius: 5px; }
+.ia-ask { padding: 12px 12px 0; }
+.ia-input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; box-sizing: border-box; border: 1px solid var(--ia-border); border-radius: 13px; background: transparent; color: inherit; font: inherit; }
+.ia-input::placeholder { color: var(--ia-muted); opacity: 1; }
+.ia-panel button { padding: 6px 13px; border: 1px solid var(--ia-border); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.ia-panel button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.ia-panel .ia-header button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-color: transparent; font-size: 17px; line-height: 1; }
+.ia-panel .ia-header .ia-close { background: rgb(255 255 255 / 18%); }
+.ia-panel .ia-header button:hover { background: rgb(255 255 255 / 28%); }
+.ia-panel .ia-header .ia-move { cursor: inherit; }
+.ia-panel .ia-send { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-color: transparent; border-radius: 13px; background: var(--ia-gradient) border-box; color: var(--ia-on-fill); }
+/* Sin texto no hay nada que enviar. */
+.ia-panel .ia-input:placeholder-shown + .ia-send { background: var(--ia-canvas); color: var(--ia-muted); }
+.ia-controls { flex-wrap: wrap; padding: 10px 12px 0; }
+.ia-voice { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 6px 12px 0; }
+.ia-sound-controls { display: contents; }
+.ia-panel .ia-voice button { min-height: 28px; padding: 4px 8px; font-size: 12px; }
+.ia-voice .ia-speak[aria-pressed=true] { background: var(--ia-gradient); color: var(--ia-on-fill); }
+.ia-compact .ia-voice { padding: 3px 8px 0; }
+.ia-compact .ia-voice :is(.ia-speed, .ia-volume) { display: none; }
+.ia-panel:has(.ia-dictation) { overflow-y: auto; }
+.ia-panel:has(.ia-draft) .ia-log { min-height: 0; padding-block: 0; }
+.ia-panel:has(.ia-draft) .ia-note { display: none; }
+.ia-dictation { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px 0; font-size: 13px; }
+.ia-dictation-status { flex: 1 1 100px; color: var(--ia-muted); }
+.ia-panel .ia-dictation button { min-height: 32px; padding: 4px 10px; }
+.ia-panel .ia-dictate, .ia-panel .ia-finish, .ia-panel .ia-confirm { color: var(--ia-accent); border-color: currentColor; font-weight: 600; }
+.ia-panel .ia-confirm[aria-disabled=true] { color: var(--ia-muted); cursor: default; }
+.ia-dictation .ia-validation { width: 100%; padding: 0; }
+.ia-timer { font-variant-numeric: tabular-nums; font-weight: 600; }
+.ia-timer::before { content: ""; display: inline-block; margin-right: 5px; width: 9px; height: 9px; background: #d32b40; border-radius: 50%; }
+.ia-review { width: 100%; }
+.ia-draft { display: block; width: 100%; box-sizing: border-box; resize: vertical; color: inherit; background: var(--ia-canvas); padding: 6px; border: 1px solid var(--ia-border); border-radius: 8px; font: inherit; }
+.ia-compact:has(.ia-dictation) .ia-ask { display: flex; padding: 5px 8px; }
+.ia-panel.ia-compact:has(.ia-draft) .ia-dictation { order: -1; }
+.ia-compact:has(.ia-dictation) .ia-log { min-height: 2.5em; }
+.ia-compact .ia-dictation { padding: 4px 8px; font-size: 12px; }
+.ia-panel:has(.ia-timer) .ia-dictation { position: sticky; top: 0; bottom: 0; z-index: 1; background: var(--ia-surface); }
+.ia-lines p { white-space: pre-line; }
+.ia-panel .ia-goto, .ia-panel .ia-next { border-color: var(--ia-accent); color: var(--ia-accent); font-weight: 600; }
+.ia-note { flex: none; margin: 0; padding: 8px 12px 10px; color: var(--ia-muted); font-size: 11px; text-align: center; }
+.ia-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Pantalla estrecha, o zoom del navegador: el panel deja a la vista más de la mitad de la página. */
+@media (max-width: 599px) { .ia-panel { right: 10px; bottom: 66px; width: calc(100vw - 20px); --ia-max-height: 40vh; } .ia-header { padding: 8px 8px 8px 12px; } .ia-log { padding: 10px; } .ia-ask { padding: 8px 10px 0; } .ia-controls { padding: 8px 10px 0; }
+  .ia-note { height: 10px; padding: 0; visibility: hidden; } .ia-panel-top { bottom: auto; top: 10px; } .ia-toggle { right: var(--ia-toggle-right, 10px); bottom: 10px; } }
+@media (max-height: 400px) { .ia-panel.ia-compact { max-height: 118px; } .ia-panel:not(.ia-compact) { --ia-max-height: calc(100vh - 76px); overflow-y: auto; } .ia-panel:not(.ia-compact) .ia-log { flex: none; overflow: visible; } }
+.ia-root :focus-visible { outline: 2px solid var(--ia-accent); outline-offset: 2px; }
+.ia-root .ia-header :focus-visible { outline-color: var(--ia-on-fill); outline-offset: -2px; }
+/* El panel recorta lo que sobresale. */
+.ia-root .ia-log:focus-visible { outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .ia-cursor { transition: none !important; } }
+@media (forced-colors: active) { .ia-highlight { border-color: Highlight; } .ia-cursor::before { background: Highlight; } }

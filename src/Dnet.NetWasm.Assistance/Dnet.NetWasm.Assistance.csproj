@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Adaptador de asistencia interactiva para Dnet.NetWasm: registro, cursor virtual, resaltado y panel.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Dnet.NetWasm" />
+    <PackageReference Include="NwUi" />
+    <ProjectReference Include="../InteractiveAssistance.Browser/InteractiveAssistance.Browser.csproj" />
+    <NwUiAsset Include="assets/assistance.css" />
+    <InternalsVisibleTo Include="DnetAdapter.Tests" />
+    <InternalsVisibleTo Include="InteractiveAssistance.Dictation.NetWasm" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="NetWasm.Sdk">
+  <!-- La ayuda como aplicación propia: la publica y la sirve el servidor de ayuda, y la página del producto solo carga help.mjs. El producto no
+       lleva nada del SDK ni se recompila cuando cambia algo de aquí. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>JsModule</OutputType>
+    <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
+    <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
+    <NetWasmTypeNames>false</NetWasmTypeNames>
+    <!-- El widget con dictado utiliza referencias de función tipadas para respetar el presupuesto de apertura. -->
+    <NetWasmOptimizerMergeSimilarFunctions Condition="'$(Dictation)' == 'true' and '$(Configuration)' == 'Release' and '$(NetWasmOptimizerMergeSimilarFunctions)' == ''">true</NetWasmOptimizerMergeSimilarFunctions>
+    <IsPackable>false</IsPackable>
+    <DefineConstants Condition="'$(Narration)' == 'true'">$(DefineConstants);NARRATION</DefineConstants>
+    <DefineConstants Condition="'$(Dictation)' == 'true'">$(DefineConstants);DICTATION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi.Browser" />
+    <ProjectReference Condition="'$(Dictation)' == 'true'" Include="../InteractiveAssistance.Dictation.NetWasm/InteractiveAssistance.Dictation.NetWasm.csproj" />
+    <ProjectReference Condition="'$(Narration)' == 'true'" Include="../InteractiveAssistance.Narration.NetWasm/InteractiveAssistance.Narration.NetWasm.csproj" />
+    <ProjectReference Include="../Dnet.NetWasm.Assistance/Dnet.NetWasm.Assistance.csproj" />
+    <ProjectReference Include="../InteractiveAssistance.Browser.NetWasm/InteractiveAssistance.Browser.NetWasm.csproj" />
+    <Content Include="wwwroot\**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

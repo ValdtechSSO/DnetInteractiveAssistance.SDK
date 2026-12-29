@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>assistance-eval</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Agent.OpenAI/InteractiveAssistance.Agent.OpenAI.csproj" />
+    <ProjectReference Include="../../functional-map/src/FunctionalMap.Contracts/FunctionalMap.Contracts.csproj" />
+  </ItemGroup>
+</Project>

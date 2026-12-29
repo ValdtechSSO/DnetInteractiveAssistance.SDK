@@ -1,0 +1,16 @@
+<Project Sdk="NetWasm.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>InteractiveAssistance.Browser.NetWasm</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Captura opcional de voz y revisión privada del borrador en el widget NetWasm.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi" />
+    <ProjectReference Include="../Dnet.NetWasm.Assistance/Dnet.NetWasm.Assistance.csproj" />
+    <ProjectReference Include="../InteractiveAssistance.Dictation/InteractiveAssistance.Dictation.csproj" />
+    <NwUiAsset Include="../../interop/browser-bridge/dictation.mjs" AssetPath="dictation.mjs" Module="interactiveassistance.dictation" />
+  </ItemGroup>
+</Project>

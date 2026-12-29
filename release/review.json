@@ -1,0 +1,1246 @@
+{
+  ".github/ISSUE_TEMPLATE/bug.md": [
+    "aa1a52a317ce00074c24fb665beb922578f998a2b27ce27a259514be076d172d",
+    "0o644"
+  ],
+  ".github/PULL_REQUEST_TEMPLATE.md": [
+    "25df394662025a8937745b61ef779c781d858ec7c135c429e083bd48d61b076b",
+    "0o644"
+  ],
+  ".github/workflows/verify.yml": [
+    "744504b961302c033982a059e219f5ab52a28883bff28db2167d8f26c414cfed",
+    "0o644"
+  ],
+  ".gitignore": [
+    "c10f13c03b65fdbfff3a418a43e47c3409b7d6d9a65606efbacb7a2cb78d1e6f",
+    "0o644"
+  ],
+  "CHANGELOG.md": [
+    "7995505c2f8a899ca4634191d8691f75f6a1212384d369606f8e8569ea10370a",
+    "0o644"
+  ],
+  "CONTRIBUTING.md": [
+    "ab8f488ef74e5f2d5519106a65007e783ac2a25c4a0120456d645e9e8ed9f5e4",
+    "0o644"
+  ],
+  "Directory.Build.props": [
+    "c9797ecaf7b89781cb18570929f891d58db8d16540dc30a29948276b98b52bec",
+    "0o644"
+  ],
+  "Directory.Build.targets": [
+    "1a8d9176b6fddde1bc16db7f8cea3b278d8e5f810315b0c6e1ce04b8febf5a46",
+    "0o644"
+  ],
+  "Directory.Packages.props": [
+    "a0bc582eb45186a483979b84de321b5b7d56dee27298f1bd7fbeb03a0bc1eea1",
+    "0o644"
+  ],
+  "GOVERNANCE.md": [
+    "d1e96710c2a4a90114c4ffa5908007b2bdc2d91ec4dae01d699d74a36008e7e0",
+    "0o644"
+  ],
+  "InteractiveAssistance.slnx": [
+    "4a49ec9de6852d2a82be65f09aeeee94a63d2645b3df68ae7b3b9bc63e9f5492",
+    "0o644"
+  ],
+  "LICENSE.txt": [
+    "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "0o644"
+  ],
+  "LICENSES/CC-BY-4.0.txt": [
+    "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+    "0o644"
+  ],
+  "LICENSING.md": [
+    "d29bea6400f3b807cf018f63e446cbe3646acb72b2c791354ac5b8bcd4a8b739",
+    "0o644"
+  ],
+  "NOTICE": [
+    "61d196dedc89d2fd2b56e4eb70a1ca98ec4023a82ea89685b78921264bbf319f",
+    "0o644"
+  ],
+  "NuGet.config": [
+    "e7cf3219f4087651f0850472e33e83e8aaf5ddaf80925c78b3c53d8bc2d3247b",
+    "0o644"
+  ],
+  "Packages.slnf": [
+    "c397bcf5646e8252d00f4e2b355abde2f016e0fdc4a01cc0f76f89691ebe5b55",
+    "0o644"
+  ],
+  "README.es.md": [
+    "5575735c6a6885c7a8a66914adeba0011ddcc7f60e2868fa60c4b6e2b51ac67b",
+    "0o644"
+  ],
+  "README.md": [
+    "3d03648d3c076c657f59212274b4e94035f5298eb5f2cc215838c4eda4eab36f",
+    "0o644"
+  ],
+  "SECURITY.md": [
+    "ecca58549c3030f419e4b33c9ae1b02de6584a2c6860f6f5164b5f5d9e23bf32",
+    "0o644"
+  ],
+  "THIRD_PARTY.md": [
+    "b3230a8c26447e14c6440db47969276aa17ab84e66c94b12ed017e90c99610fa",
+    "0o644"
+  ],
+  "docs/guide.es.md": [
+    "b1b288f1b52506c1fecdb893339d024fe3b016f277b12a06eafec7c841bac639",
+    "0o644"
+  ],
+  "docs/guide.md": [
+    "181d8034143e6841b68bf47d613e2eacbb856b7ab9733aa8e4be432fe6156dd2",
+    "0o644"
+  ],
+  "docs/nuget/README.md": [
+    "3241278dc3b8942e739c1693227ec88f0dc782c1c2f9a3e1a6921090a26b4d50",
+    "0o644"
+  ],
+  "docs/security/model.md": [
+    "22c65003e294ba8c7a800f4d8881d9dcb71e645c5634e2bbe6c68fd3a190b01c",
+    "0o644"
+  ],
+  "evaluation/AssistanceEval/AssistanceEval.csproj": [
+    "379b58c2655de8d2f2086093cd2506eec26f77a20747994564e4715cb937d682",
+    "0o644"
+  ],
+  "evaluation/AssistanceEval/BilingualEval.cs": [
+    "abcce566b968dab2e8b9b55544cf5423fb48b7d521b9a6c01d198cffead7d412",
+    "0o644"
+  ],
+  "evaluation/AssistanceEval/IntentEval.cs": [
+    "3d6e966e8faf68398e2999b997d2af520d9f918d582e1dd2391aef011a541936",
+    "0o644"
+  ],
+  "evaluation/AssistanceEval/MapEval.cs": [
+    "4ca357eaccd9e2cb9da7a6a1cd82019d5201c197bf88ec5bf6075728f53b757a",
+    "0o644"
+  ],
+  "evaluation/AssistanceEval/Program.cs": [
+    "f16f30eca308cba9057d05f785380cca0e5f0768ea3ee9f249715db98a40b0e4",
+    "0o644"
+  ],
+  "evaluation/DictationEval/Batch.cs": [
+    "57ccc4c585b7228bff667b98cbc99faaf910deabba84a20e071edd1a9acd5c35",
+    "0o644"
+  ],
+  "evaluation/DictationEval/DictationEval.csproj": [
+    "01f6983c17d913bbe98768c0ee05b2115efa090517d9aef6d2cd72354be1394f",
+    "0o644"
+  ],
+  "evaluation/DictationEval/Program.cs": [
+    "ce7f357e13faa82b0df94e79be1b6bfb60b095b2285e65ff0a489bff4b0c246c",
+    "0o644"
+  ],
+  "evaluation/bilingual-aliases.v1.json": [
+    "26e6093a6f5b457ba7a70470ef35c0d1e74ae1c4e85925fa0ccf570cfdb9c9fe",
+    "0o644"
+  ],
+  "evaluation/bilingual-check.v1.json": [
+    "fa7dd08cba77ab7a3b9f1683c5312def463ef3104c09eae545109f811a6bfeef",
+    "0o644"
+  ],
+  "evaluation/bilingual.v1.json": [
+    "be9ff15adefb6dacef50fc929206de8065635b9c1e3999c13cb9f315559bdbaf",
+    "0o644"
+  ],
+  "evaluation/catalog.v1.json": [
+    "4cfef979f552b2a567f3b38f3fe80704853c67204b8ee469a083352bbc18e239",
+    "0o644"
+  ],
+  "evaluation/map.v1.json": [
+    "7b81791b8196ba304937cfe006e6351ea6f58dc6aa093ee994fe3427bfd30080",
+    "0o644"
+  ],
+  "evaluation/questions.v1.json": [
+    "0226f0f3b2d2c9472a916c452e56930ea2f09d6d33a793334e511fdd062dd921",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/CodeFacts.cs": [
+    "cd818f5db5608e32ce0045c820b777064660a0bdc5ee19485bf0703a99cb4d9a",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/ExactBuild.cs": [
+    "e915807a3788e8298e7de22daec53a5238fdddf54c68d09c86863a072ce5bf30",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/FeatureBuilder.cs": [
+    "4aa1d9743e8b0d6d366d373b4c3a9125f49629469114f2208a1959d973266ec1",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/FeatureInterpreter.cs": [
+    "53b797a28ce8d1ca35a0e413670eaed02ae273240f5b12042d8224552285b260",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/FunctionalMap.Analyzer.csproj": [
+    "aa11ded0317725f69ad241813ae77da736b7596f22cff4c94f211fb649abd1f0",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/MapGenerator.cs": [
+    "c77068988fac30e11bae0adc114c9431dd6c8c24498447ba22468e0f25267594",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/Markup.cs": [
+    "75ce91528b4ff632bcb9fdb92a82d3a3234dc9e4f2af8ac68d47db89926aa6ef",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/NwuiSourceMapper.cs": [
+    "a4a63e898690882c63e6469e0ef28040b609fe0a057635c4b4d02e7e48109312",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/RoslynCorroborator.cs": [
+    "dbdc7245e0e3598c967d5b5a0bc3058dddab2dd632baa691cfc3c498c8dc0916",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/ServerExtractor.cs": [
+    "108d220ddcebc3449be57172f9ccba4be77a59afd40e31d8614a4ec7ebccc1e1",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/SurfaceExtractor.cs": [
+    "3f1683b23170f78b74a61d590f328d659749d2f587ee6ff767550668cb7f97f3",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/SurfaceGenerator.cs": [
+    "1d463b0458db6144d8a9922d8dc9b15f36dd089554085c8fe52d333fc95ba721",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/Tagger.cs": [
+    "bf2900204fb2afca92795516390266e3db1c4e3159cfdf3abbc1c0e4ca575526",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Analyzer/UiExtractor.cs": [
+    "cb0f05eef892fa5d6db9aec133f679147c19708e39391a3efd9ab2f74c35a285",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Cli/FunctionalMap.Cli.csproj": [
+    "d6e71f54c88fa1fe14971dd18037556e6f1cf95d5b38a8f3ff217149f5c5997d",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Cli/Program.cs": [
+    "114c74bd458c637507c7bea7ee087032874bc387fffcd952c412822205340929",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Cli/Verifier.cs": [
+    "17ce8c08f261e2aa5af06084e47bd3fa0dcf88b7098bc31cdea522ab3492d62e",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Contracts/FunctionalMap.Contracts.csproj": [
+    "81c3973cbd89708bafcb19ead03d78408522cd7f7a8a6f81465675bb1d42128d",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Contracts/Guide.cs": [
+    "f4a40258af4fd28da4e87e36bbf2f1dc8341ecf22a94e6af02e51cce3e45b5a7",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Contracts/GuideCatalogCompiler.cs": [
+    "af7449f2eaf91a2807c0e864df335f5b1f11f3df1c2ddc656a7191c957dd146f",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Contracts/GuideCompiler.cs": [
+    "59a0f12f1ef4392e9d79c50ff935ccf58cc7b0e4540ee2f8a40de3af0e8dbef5",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Contracts/Map.cs": [
+    "2da52fb624c95a2ebcec2b49791ea137c6d7a687f5516906dedb5f75b7a8ffc3",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Contracts/Surface.cs": [
+    "e062198db2efc375d6123530710f0ddeb727ad6c365b4a5d7e3002b280e5628d",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Narration.Postgres/FunctionalMap.Narration.Postgres.csproj": [
+    "20a1bd6ff23c87bc8be5f5403cf28199248e8f14e8af8ca70491990cd1420caf",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Narration.Postgres/PostgresManifestStore.cs": [
+    "43ecd235655f10a963710246c82ba9e1b9cb0ece1901c67c7dbf24b778f98bf4",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Narration.Postgres/narration.sql": [
+    "5153fced08727cb7d3dd4dca72bd762ab324de19383061fc6c16ea31939882d6",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Postgres/FunctionalMap.Postgres.csproj": [
+    "b15f3da9d211b2dc26d4cba5615b9cf392cb923712ceb38531411652f0a3f2ef",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Postgres/MapStore.cs": [
+    "f5ec8b80b214b37fa9423c3aa119740289c876d2cf622158211c4c4ccb23cabb",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Postgres/PostgresKnowledge.cs": [
+    "a4b346186a6ab6bbf22b5cd1f836be1a0529b1894ee2e901b2868a02af92e523",
+    "0o644"
+  ],
+  "functional-map/src/FunctionalMap.Postgres/migrations/001_initial.sql": [
+    "d2aa4fb043bbc0ad390d76087bdd4eb90ff077cce944820884d689a8a50c6f11",
+    "0o644"
+  ],
+  "functional-map/tests/Fixture/Fixture.csproj": [
+    "562744d7261f689637e0b81908a7cb55b43f389dd808fa4bd7798e477d95ffa4",
+    "0o644"
+  ],
+  "functional-map/tests/Fixture/Orders.cs": [
+    "71549a218ef1376f18b08f45978800c52e040b9e557ad7d445515e5678cae499",
+    "0o644"
+  ],
+  "functional-map/tests/Fixture/Orders.nwui": [
+    "744bcbe50cfe6cbfa83a6a0edc9b97d9092b7066d116ecbbdaa290752c4c2df7",
+    "0o644"
+  ],
+  "functional-map/tests/FunctionalMap.Tests/AnalyzerTests.cs": [
+    "ea025a0fa79a373286f38db429bdd682148d5104d76886e8f3de3e8b459a1f0e",
+    "0o644"
+  ],
+  "functional-map/tests/FunctionalMap.Tests/BilingualProviderTests.cs": [
+    "7a4375bd45b0368daa10f9df0a392a1fc26046ab5829edaaf8ae796a733d05b1",
+    "0o644"
+  ],
+  "functional-map/tests/FunctionalMap.Tests/FunctionalMap.Tests.csproj": [
+    "fe2cf73b0ac01505129008bc5e06a5652bd98cf34c4c117581f9980d60b53f5f",
+    "0o644"
+  ],
+  "functional-map/tests/FunctionalMap.Tests/GuideTests.cs": [
+    "7b14d03d8ae9aba1d9813c607c912798824a55e1bcaf5efa0dd4310ad840c4bb",
+    "0o644"
+  ],
+  "functional-map/tests/FunctionalMap.Tests/InterpreterTests.cs": [
+    "c04c6654c1e9d53838d8e9392d45a09a7fa4a9bd358210a698eba3409eef3007",
+    "0o644"
+  ],
+  "functional-map/tests/FunctionalMap.Tests/NarrationPublicationTests.cs": [
+    "cd340431c1648958180455ffcd1fb4aca031bdd0d1af17672d0b5b092d9ab73a",
+    "0o644"
+  ],
+  "functional-map/tests/FunctionalMap.Tests/PostgresTests.cs": [
+    "d972d30f4b9054437e1a197a77ead72c516a5300b4bfcb901f30d729b898747c",
+    "0o644"
+  ],
+  "functional-map/tests/FunctionalMap.Tests/SurfaceTests.cs": [
+    "4ae9cda004d3de6dee126aca32f9efc49b144d97e4b89a8f42f6b841b7cadc93",
+    "0o644"
+  ],
+  "global.json": [
+    "a02078411a5fc74341b40a126ff4f0c6ac41732726864b5a87c883c5c7588d3f",
+    "0o644"
+  ],
+  "interop/browser-bridge/dictation.mjs": [
+    "12c117bbc48c46e4d3f74fdfc73e23aaefd194f27972e15231d5d904a88d9c03",
+    "0o644"
+  ],
+  "interop/browser-bridge/narration.mjs": [
+    "9a6fe478f69c9509837198a19fc6ffcb40c92013c51cb2f167d121350b1d0a0b",
+    "0o644"
+  ],
+  "interop/browser-bridge/page.mjs": [
+    "1957010af526de2e626dbdcd3589df5081185be6b752dc05f8fc51861f75dfe8",
+    "0o644"
+  ],
+  "interop/browser-bridge/websocket.mjs": [
+    "733be03449ba88433ada864a4c54c6069f580265a45811663677f8b97a61ceec",
+    "0o644"
+  ],
+  "release/README.md": [
+    "db9051207cdb12db53e5c7714e4123782f64cc165dacdfc511abb5d228ac1248",
+    "0o644"
+  ],
+  "release/check.py": [
+    "4f0f448ad5f7100f1baa4084cbbdead289d5a8cd45fe14eec59e5e737949d40e",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/Api.cs": [
+    "d68679bbaf35fa14a3e178faed040691ffab4483b17471c947a623ef21ff9385",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/App.cs": [
+    "8bd801092ba9a6d4c72d21286c7357bfb3550ca88098663f049c75d376bf340a",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/CustomerCsv.cs": [
+    "01627c35e8512f2a36d3300153b282c4ede72be5fecc5a0081b85af720d6ca4e",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/CustomerImport.cs": [
+    "8f69c7a9d7fdd13d8664bc337651eea30a3b39eb7939c5134236ee258569a71b",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/CustomersPage.cs": [
+    "ffbd9efb9729e3b338c01bdf1d0f8a58d52a5d6c554f78d1833d9a0543ab819e",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/CustomersPage.nwui": [
+    "88e3f8bc88c62fedcad7487dfd2e25a077ee9d52464a242e94bd27c50cc90be6",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/FictionalSaas.Client.csproj": [
+    "b22542072474cb9672caa8cb82af455cb130a5f0a424dd93dd4f51619a5b55ad",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/GuideConsent.cs": [
+    "f8da5fdc065695517f927ffba4c4c5e1b68753587411791ffbe0466f4608f29e",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/GuideConsent.nwui": [
+    "9455055c3b34eab5910465354f4ad67a470f178c90243265b7337a66692de4a1",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/Program.cs": [
+    "f6d805fa4e2c25d7ec8a7d0bdb8a7b4a7c9b439faf8e5af5fb22cce55b326ac3",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/files.mjs": [
+    "850e663be0805225b66eb09a2e8207153fba70eedacb87668346955cb7dbe691",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/wwwroot/app.css": [
+    "8848b597693a9002105151b27827df15b8f083a49b458a4cf3434babea484b72",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/wwwroot/app.mjs": [
+    "f81cf9f82a3efa8d507b10dfb6384ce8cd5ab58c05e871be79976dcff665a523",
+    "0o644"
+  ],
+  "samples/fictional-saas/Client/wwwroot/index.html": [
+    "331c756885cda40f9b84e707c6b25fde8eb27ec6f77acc922c3e40196530954d",
+    "0o644"
+  ],
+  "samples/fictional-saas/Server/Catalog.cs": [
+    "e855348dc9a344a53361b8e001eee3245719435bf7410ce65b14ff268c1076f8",
+    "0o644"
+  ],
+  "samples/fictional-saas/Server/FictionalSaas.Server.csproj": [
+    "ca5ab85818e719530d2cae62298586458292e09303798442dc72761c7dffe627",
+    "0o644"
+  ],
+  "samples/fictional-saas/Server/Program.cs": [
+    "1963a8531e8032782928aa4ac9fb609927bc85123157f56b2fa5b0877758d2aa",
+    "0o644"
+  ],
+  "samples/fictional-saas/Shared/BuildInfo.cs": [
+    "d2e00d8333e2ed92a259c9b3819e4ae0e2ba4a13c8f7d5871e522357e80f7940",
+    "0o644"
+  ],
+  "samples/fictional-saas/Trial/FictionalSaas.Trial.csproj": [
+    "91a4314929f3e78bf7cabcc162143a6222f499a7ea6e0a960ff39d46d20b8d50",
+    "0o644"
+  ],
+  "samples/fictional-saas/Trial/TrialConsent.cs": [
+    "2d3f4fffc4438b64add3ab8ea7a265058ebb5bc20744df49b8aba4331edc61a4",
+    "0o644"
+  ],
+  "samples/fictional-saas/clientes-ejemplo.csv": [
+    "f5e9d75951f15d191c60b1302fb28dbf50b7077c88d0cc2ba888a1a5cc30da6f",
+    "0o644"
+  ],
+  "samples/guided/App.cs": [
+    "057f8c17a7d48d5cceeffa7cde165b470100e25209ae2d85ac1c943f0bf7e5bd",
+    "0o644"
+  ],
+  "samples/guided/Board.nwui": [
+    "11214c72b4cf5d97dd0262b668b97b293cf68165a3231224d1582e8e09d604a0",
+    "0o644"
+  ],
+  "samples/guided/Editor.nwui": [
+    "f9906acf77eb3df68d9f00e1c538dfd3f26ff39f59fa7c746b0835260380f620",
+    "0o644"
+  ],
+  "samples/guided/Frame.nwui": [
+    "acd48f9173b029884f0d0e8087071b6c816c1b5374b16bffb6409ce42bf40481",
+    "0o644"
+  ],
+  "samples/guided/Guided.csproj": [
+    "4c5b7b2281e55165a3342078ddf5f21d8df635f13912e4421f3b293c9f31195a",
+    "0o644"
+  ],
+  "samples/guided/Texts.en-US.resx": [
+    "6a99425337462ea44c0aa830d357f64cfb29a0bbceda2b27bac183741d3993dd",
+    "0o644"
+  ],
+  "samples/guided/Texts.resx": [
+    "0c8c240b6c3b227ab03a0920d6e4ff4be1aee52378cb2cc05ed94715e2bca8c9",
+    "0o644"
+  ],
+  "samples/guided/guia.en-US.json": [
+    "f3d241ee357439a90698470a6e5111018feeefd8a41dd70de14b564544442aba",
+    "0o644"
+  ],
+  "samples/guided/guia.json": [
+    "cea016097f92dafdf8f7f9fae20920e8e14a29cf39a572fc336be998641124b2",
+    "0o644"
+  ],
+  "samples/guided/wwwroot/app.mjs": [
+    "51c182bf0ced55b80af6c602d1b2e8bd404e9e75f64b7ad3d1a0da2f1c9d4574",
+    "0o644"
+  ],
+  "samples/guided/wwwroot/index.html": [
+    "43492d86e70a6f045df1f4f3c7ccb7e1f5d29dc9ac23773a410f7592d921e446",
+    "0o644"
+  ],
+  "samples/media-reference/Catalog.cs": [
+    "f9cdf195ab13de00ec2564ae85d1b438f9527dda13b460e38d270c6d43a64cb0",
+    "0o644"
+  ],
+  "samples/media-reference/MediaReference.csproj": [
+    "8d3d471009f0fa3d5e6e4a2cf206a4e8f2219b0af7d3c491ad2c82f31daf0b1c",
+    "0o644"
+  ],
+  "samples/media-reference/Program.cs": [
+    "06a29cc6dd2edd52ba5bd6e01f220fe1eae13a7d2198ec6bec84e4b1aa60d8a4",
+    "0o644"
+  ],
+  "samples/media-reference/VoicePilot.cs": [
+    "4f471ad4651080990a653f1459520058fc2a47e171d9e30d20511a7ac47a81f1",
+    "0o644"
+  ],
+  "samples/media-reference/guide.json": [
+    "4367a05484b648c75648ab04586aea2a586a550a2544cd7d640365ee90c5a150",
+    "0o644"
+  ],
+  "samples/media-reference/reference.mjs": [
+    "dd2e632047ae94db765947ac56e035aad19ad16c81ae412e434cc505a324ae42",
+    "0o644"
+  ],
+  "samples/minimal/Minimal.csproj": [
+    "caccba7214c2cd56de7d2935e13c4de6660a9a62cc7c00098d942f3f9e08c63e",
+    "0o644"
+  ],
+  "samples/minimal/Program.cs": [
+    "120e1fed04c22e107e8042becd87ee449e1c115ced0196398f640bb20bdb2a0b",
+    "0o644"
+  ],
+  "samples/minimal/wwwroot/app.mjs": [
+    "c87a40c4d45761b610845d0d926a1c12b43dbc00a11e0348fde98c0b35b1603a",
+    "0o644"
+  ],
+  "samples/minimal/wwwroot/index.html": [
+    "1c491776af351816d504124d3781dfa39161b25a9f2c4f2d4e026490d8de25c7",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/Components/DnetAssistanceOutlet.cs": [
+    "045b43bdee6ce17860bb1807790f6996f52592fddf0f45bd1a8a3b2d186deeaa",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/Components/DnetAssistanceOutlet.nwui": [
+    "0cda0d1fde381530185b0511dacba35b1f31d85c9683315267f44ea1a1a53e59",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/Dnet.NetWasm.Assistance.csproj": [
+    "29435e710602c7b982ddd7b7a42b33b753499d56f92237548205cfbf2292ace7",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/DnetAssistanceRegistry.cs": [
+    "9eaaf29640a651c08c871d7f450e849edfaa941a5ddda68a402681a435f71962",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/DnetAssistanceService.cs": [
+    "dd26ae4aba27d963fc08d164af14995e10ebbaebcd782da7ff17dbfea54f1951",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/DnetAssistanceServices.cs": [
+    "6edd381f371ec3b1c9895a27eb0a768790c9222f1b5f048360a013596ae6fc31",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/DnetAssistanceVisuals.cs": [
+    "1e892c33a9869e777a70af3df26d372f7d4ef3327c19d1a00d8bb3975e5a13d0",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/PanelPlacement.cs": [
+    "7167facfe786d9824310e6db0c238c1715b5f6193e326fc8df0697efe075ef10",
+    "0o644"
+  ],
+  "src/Dnet.NetWasm.Assistance/assets/assistance.css": [
+    "d9c4367499a49110f7a78dffdbdac426df042beed573b66452b2bc104cf98f6e",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Abstractions/Agent.cs": [
+    "7e8b39156ca7473e07782bc868633bdbff64c662580c1dfbebc724aa6a4bc110",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Abstractions/FeatureIndex.cs": [
+    "944d200052df3ecff58fa0c7b3e0da748f5222f80383fe5949b319be86e4611c",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Abstractions/GuideText.cs": [
+    "9971b7cd1550206548467cd0291920f03611434be3e051e876bf92930fca8385",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Abstractions/Intent.cs": [
+    "f478986c070ffa7ce15c1171e14e071b92ba034cb6152a4ed446693358d4e73e",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Abstractions/InteractiveAssistance.Agent.Abstractions.csproj": [
+    "185908307a83a0fc1e8b353e356266f0c491b2b6edb1bc1c83d73011f79e1b81",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Abstractions/Knowledge.cs": [
+    "e073a4a0e9c3b9af265f0e4e127f6f9cc2ee172cf192774f964b5c7872f59df9",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Abstractions/SearchProfile.cs": [
+    "4c4084badf23c735a9a223450cf4a7c83f11df1506849c76e93089e09f53e520",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Abstractions/TextMatch.cs": [
+    "4e56817354335fca7703a46471445b08c939aa0e59ceea45698fb076f621468e",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Jev/InteractiveAssistance.Agent.Jev.csproj": [
+    "64a0b96935ea6962dc9b9fcd1db8166122fbfc2cc4ef67233183a486c272f1cd",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Jev/JevInterpreter.cs": [
+    "6b18603bff052483ebadfffc318c55f1e4bf4714c89a0246c1b8637e1c88b511",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Model/InteractiveAssistance.Agent.Model.csproj": [
+    "c3d0e863c625f736a97845b69eddea11a02541aa8eae2670d7b010f763570cc5",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Model/ModelCaller.cs": [
+    "7f5cf448e0348e9bdea38aeaa975ff215d39c1bc466561a97162873c8ab8833b",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.Model/ModelInterpreter.cs": [
+    "23b39fd85130823c0ca25981d3afe020922c9dd2cf0f9955b06736dcd0bffcf3",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.OpenAI/InteractiveAssistance.Agent.OpenAI.csproj": [
+    "98ae4f3b21495f1c93935bc2c8118b5f45f1cec3491178db76004247156dc024",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent.OpenAI/OpenAIModel.cs": [
+    "f775432e50461cc16ce7ac845660d5faf8216aebe2c4ed4a05a0913c10cdf1b8",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent/AdaptiveProcedure.cs": [
+    "f7b81229af2ba20f58fa4176552d21724bd0cf872cd2e2b98449077a64a9ae53",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent/InteractiveAssistance.Agent.csproj": [
+    "9b776ac9d5c454f5e62c5c7e1e69c744957099d3ac867c22a760dcef488d573e",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent/LexicalInterpreter.cs": [
+    "6e840a7d46e4fe605f8c6547cfa330eb5e17a5fed2625ae180ab20da9599e041",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Agent/ProcedureAgent.cs": [
+    "61b27f7524b7990522c454d030856ee585ba142c74cd4b53632fe7c20f70def4",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Browser.NetWasm/BrowserOpening.cs": [
+    "ac9c89881f6277ba637928ecfc41b25fa31860de48ee9982001e2c828158ca10",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Browser.NetWasm/BrowserPageLocator.cs": [
+    "02b7b71ab5159f723f913a08f75a2c5fb636dc3615701b2bb575de37a9a2f3c6",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Browser.NetWasm/BrowserWebSocketChannel.cs": [
+    "9004970c9e66dbb898949649e93ad587e726c240408af927af27faa0b007e747",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Browser.NetWasm/InteractiveAssistance.Browser.NetWasm.csproj": [
+    "a8b431b45f3a194c67c40ad83dd0393907400ad49d1ab45f5f19a14a718e364c",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Browser/AssistanceClient.cs": [
+    "19ebc0d1bf570cf2c8cfa18efc5d3e9f8768f03d732be585080c751ddf1ba2de",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Browser/InteractiveAssistance.Browser.csproj": [
+    "0606bb96978a04195bad1c88fe504b74792436add586990ebabba952acf943f4",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Browser/NarrationPlayback.cs": [
+    "0878136551b6dc093df5e4a82ff650104e3f9a117b94424c5c85c0a298a53c40",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Browser/PageControls.cs": [
+    "02ec669e7ed52ae9f00f83dd72a7117335c9db500227e8aeb17c3bb438e8dca2",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/AssistanceFactAttribute.cs": [
+    "b3d2d1186622c8e5f330ebbec0db509d000cffb6ac8b4bcfd7e1e30aab9e9230",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/GuidePlayback.cs": [
+    "9289375b428555dcc2bc1e6dc606a8f07d5af695d28f759cd8e356b9da6ee06e",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/IAssistanceVisuals.cs": [
+    "6be15431314ad9f22fc1a955fb3a5fd628ae2b9c49322e6d197f475f267af1d3",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/InteractiveAssistance.Core.csproj": [
+    "f2ce28ee1a1385b6ae356c740c0331badd06db9b033d2667066c34db28110cdc",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/QuestionText.cs": [
+    "d59a0080a330f878c6edf4a4a9fd7ad00d9e88eb904202d4e5bf64da0240ba96",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/Registrations.cs": [
+    "d8a9cf86908b1978be1a9da58ca6112fae878b7e5b11368ccaf510a8d9ea9749",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/SemanticRegistry.cs": [
+    "1369fb69d857a3b57e900199c5a67c4aa2c8f5f8627d9c7ca9cb8ba3a8087a70",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/SequenceExecution.cs": [
+    "b8dc5994604c29496968fd7a997d0aae4f6d455dddb831ada25576f759f4f5e8",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Core/SessionEngine.cs": [
+    "ceabf5e50f38d70c7537c34cf203a9d434ef944671906d30020f472c917916d0",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation.NetWasm/BrowserDictation.cs": [
+    "b8aa8d4325c5e193a0cd41ba318c63cfeb88afd93e98a95673b63c1ffd9d9dfd",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation.NetWasm/DictationPanel.cs": [
+    "119ccd44d3c875a2ef8767991994998b4f05a1ae3827f5187b135e40609d2ac8",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation.NetWasm/DictationPanel.nwui": [
+    "f6015e43781377f6eb199b59257e4a73c6bb66fede2511ccb4c910bd7b78c0dc",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation.NetWasm/InteractiveAssistance.Dictation.NetWasm.csproj": [
+    "c586241866ffb23ad501391421e61fefbaa4190c525d6d29872bb01d0b2090ae",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation/Contracts.cs": [
+    "814d1b926f9d0ec0f200f57f8a92142a15bbbb9cb15eabe5470d11ddc81ca228",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation/DictationAttempt.cs": [
+    "2d37653fe0c12b1c05f793dc915a06dd98ac63a6089150934ca18b624d551dc7",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation/InteractiveAssistance.Dictation.csproj": [
+    "5534abfab08ec6ef3ab6b03131a1a0d042738ca8d35b6b1d4e27b9205cac6e71",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation/Microphone.cs": [
+    "e708ee0d85e971689371f93990ed0e133de0bb1d0ec028d750fa2b1118c757f4",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/AssistanceHost.cs": [
+    "3c8ad18c1fdc7bea0c8fe4b05902bb82b6a1c1ecfd5b6df1ae923f78deea458c",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/GuideAttempt.cs": [
+    "ad68932b36f708fade7d1d53604d6e859ace01a5bc1fb57a583f75305f0038a0",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/GuidePublication.cs": [
+    "cfe8c31a8b9df9e01566d4b9d64cbd6a80cc531a78eac4658774abc85cfa2146",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/GuideVocabulary.cs": [
+    "acdeb5c046f85a21e2d9ceb6afedf682a14b58296741c99167a6bfb5704a512d",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/InMemoryKnowledge.cs": [
+    "26dfa69062e003046744ddead9d924c5e8cab47df365066115c459af0b35a71f",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj": [
+    "a07eeb315b1571c0a2532497a79b3c40569acde88a005d6fb79435e8ac689cd6",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/MediaBudget.cs": [
+    "1771189392da97d133133ce7d23fd827829b8f083bf3ca2927b490348ee191b6",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/MediaMetrics.cs": [
+    "d410710eba0d16db8098bf54e611d0cb892ab2c8ece13853bc7469e2f7e37bfc",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/MediaPlan.cs": [
+    "4ebcdb04dd89f79d60824831fa5fa207ac00397b15efa9bdc1e8e295429b9167",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/Observations.cs": [
+    "71e024ef582466faddb445b03981def8a9b01efd13649687ce4714cd7834bb0f",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/Policy.cs": [
+    "768bb0af8dd5b004771a8adc8fa78a2834c91eb53acbc6dab71ae5bf65db19b6",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/SemaTrail/Access.cs": [
+    "3cc82729056f1030acabb45501669e0ac5602c5822af87572f89664e6545e6bc",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/SemaTrail/Commands.cs": [
+    "4f680bfd5d59b900354c7e8c37d004d0f730a600c2b2cc8b0cf00ece7be57a02",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/SemaTrail/Consumer.cs": [
+    "5cae85fe859024463f8d1f43f56960480fe719a2d962efbb08483710c19c5876",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/SemaTrail/Projection.cs": [
+    "4a146c54556b876eb1dc3aee2197be16c20e9b88fb33dc993e4e96475ee0e981",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/SemaTrail/Surface.cs": [
+    "93deda808b3a3aeb5135c2079d799b170ac3c04cbf78cdfa64b18f47af0a40e2",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Host/SemaTrail/Wire.cs": [
+    "3abc177012e9922044d5af87184eb05039200c2bf3907fccd668cbb901a34d12",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration.AspNetCore/InteractiveAssistance.Narration.AspNetCore.csproj": [
+    "75876efcb9e1e836530dbe34faafc0492ab5bcf7dd9be0d9731cfabbb39b104c",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration.AspNetCore/NarrationEndpoint.cs": [
+    "bd38545a45438de7f1e9602d18207433e080bd7101f1b1b4243f8f4d1901d813",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration.NetWasm/BrowserNarrationDevice.cs": [
+    "bd894f24e623898c7c11a61afe21125476ff2c4389a1561d176336f6e5ea6a11",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration.NetWasm/InteractiveAssistance.Narration.NetWasm.csproj": [
+    "84c96c04207989b2b31c36c146d3b41c9370a64b757816368f1f5abff9b86e95",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/DirectoryClipStore.cs": [
+    "2084b3014baa66afe72c319a9a7c4dd98d0f0869823ac98e493c1c27a31a4a36",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/FfmpegMp3Decoder.cs": [
+    "b5262cc2515f7c87985b5d97ab5c046ccc447fdc7e41593ed3464953379bbf7a",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/GoogleCloudSpeech.cs": [
+    "8339d9e7f91cd64a2e29b8a7c7f6ddec896ddd34b50630264ae618d6fd91f383",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/IncrementalGeneration.cs": [
+    "267dda922115f122c08603855c822f4874b967ebe427ab8f3f590095a1266246",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/InteractiveAssistance.Narration.csproj": [
+    "4c778d5b3df925fdf0141072882fc755ec5fe875629d1a66815283c250a2c092",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/MemoryClipStore.cs": [
+    "b52ea1d39aeb5c4fde3afbc4572a3ae97e658d3cfbfeeaf8e386f748999d0fcf",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/NarrationFingerprint.cs": [
+    "9dbf61036c9a7508697c1678899b939c69740e8d33fe2c49afcb3fd5fa055eb3",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/NarrationGenerator.cs": [
+    "3ce1c9e8be7328445cb88433928e37709cb92f45ad25efd203905b739c1c3fd4",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/NarrationPublisher.cs": [
+    "8e334e307c5a6376b285a294ce8449017404837762dee075b9f546d0ce1572d7",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/NarrationReview.cs": [
+    "53b2ba282409b60333b0ea64680b6ae95fc6a4faed40fda58d6867eafbb92b76",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/NarrationReview.html": [
+    "99d4cec69e07af8d1ccee83001e3d3ff00d2ee8181568197f2a4e30022f2e0cb",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/OpenAIRealtimeSpeech.cs": [
+    "a02926beebbe4116745a50211cd144f767792e5ba2d7c69eeb83820fad461df8",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/PublicationModels.cs": [
+    "351e03782c6418146aa8a3978922693946036c9bedd6376ee611397a41e04a8c",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/ReviewedPublication.cs": [
+    "07ac420d805366aa64dbc6322f471ab19d87b49af7c051fd6a3d69de39fc0218",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/Storage.cs": [
+    "6dae4ca45465c6140d845804b307964895935cff33008bd1f84c7c3eb6c29bce",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Narration/Synthesis.cs": [
+    "b69eeb7dced0b48200a89331ef1952138cb2361c29277f956d8051fe7d178397",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription.AspNetCore/DictationEndpoint.cs": [
+    "f834ee6300b8127198af6841e105ae6d7eb42967c22f1f9fb581f61dbc7cfae0",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription.AspNetCore/InteractiveAssistance.Transcription.AspNetCore.csproj": [
+    "d6a620cde423faa8d02a2c4d4ef468131e1436ad8bce4d54f8b456d0571a0b66",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription/DictationAccess.cs": [
+    "2e7c36d2ccc607a29277bc93bdfebd1fc90d47274ef3062a2644ebb231d96fed",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription/FfmpegDictationDecoder.cs": [
+    "a28230d67ce6cb235776454560d1521de862ab8be2eb20961a86c74e257e52d6",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription/InteractiveAssistance.Transcription.csproj": [
+    "37067b93022c3fb60762114db8d41dc74818ac251e5c70c533093f3d3bc067e6",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription/OpenAITranscriber.cs": [
+    "4351daac87a0141e5c7db068fe2a76ff8346a2ee3fa266ec3f4f5bcf177c8333",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription/Transcription.cs": [
+    "c2771fafef802ddb61bf7e83acda20fd9c3bb26ff5c850838302b4d65f66ab6e",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription/TranscriptionPilot.cs": [
+    "c51855a644b1c21efbe3fdc4cd281a1d12ac1d1640f25e6f5fbcd94602aa4811",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transcription/TranscriptionService.cs": [
+    "d025ae027f170a2bc9d12f2ee84645fe0baf299e2a4c328aff5004d5fa9d2f05",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transport/InteractiveAssistance.Transport.csproj": [
+    "866614747e33e165b7cc79df9d3cfc9221d8ca763852f4b7302f229d656b7204",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Transport/MessageChannels.cs": [
+    "b78b5696ea497140d62fdb82e5856f4e668c68a56d74afe2c824f5c5a92f950c",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Widget/InteractiveAssistance.Widget.csproj": [
+    "dbed0b259a4fdf7b0ee964ac1fd4a28747fff201ce377502726a1724aed335d8",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Widget/Program.cs": [
+    "c7caacd99adcdca4f03d41dbe05ed91ed1bb903aea128a37c0afb10b76cf623f",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Widget/wwwroot/help.mjs": [
+    "a10d5f6e0496f08a94c1c9ce7855b80061cb22b79cea76b3f69c7e2e2d7249a1",
+    "0o644"
+  ],
+  "src/Shared/UnicodeText.cs": [
+    "a3b5bda4cc93ce192aad2185d10c2f86d576f686ae8cdd3ee1d19ae216eaf1da",
+    "0o644"
+  ],
+  "tests/Core.Tests/Core.Tests.csproj": [
+    "4d3091f0c33936fb13530c072b09d576df5bbbfbe8324b4a7cc0b24ce941c480",
+    "0o644"
+  ],
+  "tests/Core.Tests/EngineTests.cs": [
+    "bd1719d372e873ab2999c975157ae458a37e9d93d40b0eb1df5ec02d9ab8a8db",
+    "0o644"
+  ],
+  "tests/Core.Tests/PlaybackTests.cs": [
+    "4bb2ffbdc37aba47148f89db6a6c1102bc90a4ed62c29e15ebc09d11b7a0a3d2",
+    "0o644"
+  ],
+  "tests/Core.Tests/RegistryTests.cs": [
+    "40d045925d7e4848e3a9ca06429238dc3d99c0b2a5433c190e5b75a707389197",
+    "0o644"
+  ],
+  "tests/Core.Tests/SequenceTests.cs": [
+    "6410312d537c868dc6bdf31d9c0002692dc19fcefc766b741dd63f463bea9f88",
+    "0o644"
+  ],
+  "tests/Core.Tests/SessionHarness.cs": [
+    "2a69d216cf25fb6413d9f3df166fd716316d7d0080ab4a1c1293a0acbbb613ed",
+    "0o644"
+  ],
+  "tests/DnetAdapter.Tests/AdapterTests.cs": [
+    "9c6627f12b246595107a9a029aceda4625704d1b5ac7a6cd73bb77b5c37be3dd",
+    "0o644"
+  ],
+  "tests/DnetAdapter.Tests/DnetAdapter.Tests.csproj": [
+    "90f62a8b5e9458ca516b6f568c68f05618e543eafbb9aad6656a8f839cf32f79",
+    "0o644"
+  ],
+  "tests/DnetAdapter.Tests/OpeningTests.cs": [
+    "9971cc3a5813a3ea56525f5ea615a4e6bc5872ffe3b7d49683079b512b9c1811",
+    "0o644"
+  ],
+  "tests/E2E.Tests/AssistanceE2ETests.cs": [
+    "d930129dc201730551029553238287d7dc21192be0549686dea11fc1c343f7ad",
+    "0o644"
+  ],
+  "tests/E2E.Tests/E2E.Tests.csproj": [
+    "bd5a7c614100160ac45fbdec61986488c9229073604f48f6743d856db0224ea4",
+    "0o644"
+  ],
+  "tests/E2E.Tests/GuidedAppTests.cs": [
+    "cf6ca0e74024b1104ba1b50c9c622770464b0c5bf6b52ae46636690bf8110a91",
+    "0o644"
+  ],
+  "tests/E2E.Tests/ImportTests.cs": [
+    "c58f84eae310470f23bcfd0a36f1fbadb6d6cb29b322e3b281cdc4f87dcc25d0",
+    "0o644"
+  ],
+  "tests/E2E.Tests/LegacyTrace.cs": [
+    "cc26f81816cf4f16882e20fab00344b2ac4143865c1b5b460e77141322fef7c5",
+    "0o644"
+  ],
+  "tests/E2E.Tests/PageLocatorTests.cs": [
+    "e805b076b187078985767044b55b7c3cc35a9de3d36bfa486edbce25b28939f5",
+    "0o644"
+  ],
+  "tests/E2E.Tests/SaasFixture.cs": [
+    "26682d87d5191a6ecf8582fd08af48676e95cf8a15ac5faba759c985364c7397",
+    "0o644"
+  ],
+  "tests/E2E.Tests/SemaTrailBrowserTests.cs": [
+    "c5ab7027cc7fc11ddbdc1f9562b8453088a2d5c16f051cb31d55f3e50ce9eedf",
+    "0o644"
+  ],
+  "tests/E2E.Tests/VirtualizedListTests.cs": [
+    "7d00e9e96fe7be7c3ace5b0bee44e26e92423e99af3b5b0e587224486c7946a1",
+    "0o644"
+  ],
+  "tests/Integration.Tests/AdaptiveTests.cs": [
+    "b41c8690a1c1701b37bc1f783637bd77366db8db8ba05e9d4e63959c2522218f",
+    "0o644"
+  ],
+  "tests/Integration.Tests/DictationPilotTests.cs": [
+    "46afefa5b7aeef964b6bc42d0a40ddc57f59dc22fa0840b9e07cd2bde16faa65",
+    "0o644"
+  ],
+  "tests/Integration.Tests/FakeApp.cs": [
+    "40997f6eba7f0cdd720aff54d482ac520a0571ed2fea84eed8e110fca9b69883",
+    "0o644"
+  ],
+  "tests/Integration.Tests/GuidePublicationTests.cs": [
+    "fd1a4befe87d6382e522cf230e830cc442a285d8de10b0be111f954e10be724b",
+    "0o644"
+  ],
+  "tests/Integration.Tests/GuidedSurfaceTests.cs": [
+    "711ef7f66b76405bddfdb30a6db31995c270f3107ec2e7caa66cf6d52edc86ac",
+    "0o644"
+  ],
+  "tests/Integration.Tests/HostTests.cs": [
+    "efc74c043bc8b8f33ae665b9485c2b426e4bdd7c6fd30bc44b851374154d83e3",
+    "0o644"
+  ],
+  "tests/Integration.Tests/Integration.Tests.csproj": [
+    "b77c7163beaeffa975bfc0ed0b38b4027dc84824f5daa9c0ce18ec9ba0129798",
+    "0o644"
+  ],
+  "tests/Integration.Tests/JevTests.cs": [
+    "4ed866eed40482b4c7149bda02cd4e9debc64eec3fc8a3b5b1f29eb754b56e48",
+    "0o644"
+  ],
+  "tests/Integration.Tests/MediaProductionTests.cs": [
+    "4a041b8f9b54beee20e09136703fe79f42ddca261d2f2618cfe9f262a47399d7",
+    "0o644"
+  ],
+  "tests/Integration.Tests/MediaRecoveryTests.cs": [
+    "c188916ebd8f6869c906ca3b65add3d071c5f7099ed1548249d4f9c628a04382",
+    "0o644"
+  ],
+  "tests/Integration.Tests/ModelTests.cs": [
+    "f6a6554b92a62055435e07e17514087b40f9676b5559732ee074b39a9f9d5ae5",
+    "0o644"
+  ],
+  "tests/Integration.Tests/NarrationCatalogTests.cs": [
+    "ae193dc2f5a69b1be720b7a118e95e818b4398ab4f7899f038151155b71076ca",
+    "0o644"
+  ],
+  "tests/Integration.Tests/NarrationGenerationTests.cs": [
+    "232b0caec35f28c96d0264132086f5af844778a15b8101ae64ca22367efc7fe8",
+    "0o644"
+  ],
+  "tests/Integration.Tests/NarrationPlaybackTests.cs": [
+    "a662d322f5b0c80efef9bc3d30f9ad3324a46e0aeaac1ccdb93b8c48a3ebe9bf",
+    "0o644"
+  ],
+  "tests/Integration.Tests/NarrationPublicationTests.cs": [
+    "c3667cb3f214e6540026af179c8d94fc3dcc86873d5873124e1f646904804c18",
+    "0o644"
+  ],
+  "tests/Integration.Tests/NarrationReviewTests.cs": [
+    "83b7699618f6652d3c95fcef0aa0ebd9c51b7858dfbe02b31c1749f4226fe0f4",
+    "0o644"
+  ],
+  "tests/Integration.Tests/ObservationTests.cs": [
+    "856e986759823817740b37d636a061d94de3ea6916385c8b189a52a959a037b1",
+    "0o644"
+  ],
+  "tests/Integration.Tests/OpenAIRealtimeSpeechTests.cs": [
+    "f51aa03396de192fe70c69379053bdbe028ee912beea15c9d27664227039ef32",
+    "0o644"
+  ],
+  "tests/Integration.Tests/ScenarioTests.cs": [
+    "dd42257fea7412d1c48667299ade363c271de15808d65f68ea29649e349fe2b5",
+    "0o644"
+  ],
+  "tests/Integration.Tests/SemaTrailCrossTests.cs": [
+    "f3664451e48112d8abae8bf55e65bbe6e3ec9cea034d839e97ed78ecab711eb1",
+    "0o644"
+  ],
+  "tests/Integration.Tests/SemaTrailFixture.cs": [
+    "0ae8e6f68160b55526c308508f50985cba7aecf5546dd821f3961a2401d76607",
+    "0o644"
+  ],
+  "tests/Integration.Tests/SemaTrailTests.cs": [
+    "dd41df15e066986c4e73eb2e0b9e8c3d51a6eff7f9f2459f3c27f9291dd64fb2",
+    "0o644"
+  ],
+  "tests/Integration.Tests/TextMatchTests.cs": [
+    "8cea1ea2525276e8b0b4cdb393a88a5ca9555fc9c4dfe69b4e75f136030b4943",
+    "0o644"
+  ],
+  "tests/Integration.Tests/TranscriptionContractTests.cs": [
+    "5b19dc40eb79c8c18e29734950ada7b0aebf8743d6bab8d1b3fd47e8d78c952d",
+    "0o644"
+  ],
+  "tests/Integration.Tests/TranscriptionServerTests.cs": [
+    "aea5c11946794261b9b0e3c54186843efb22eb43ffe4d023ca180dcc0b6ba35f",
+    "0o644"
+  ],
+  "tests/Net.Conformance/Net.Conformance.csproj": [
+    "267cb3bb7127a8eb88fff417cbd6d1fa47a1bef0c275bbe0b0f8280843759231",
+    "0o644"
+  ],
+  "tests/Protocol.Fixtures/ProtocolFixtures.cs": [
+    "331893bdc79d9712e26712e97a0b56a5e7648a652c772f209a1c9d76539fc48d",
+    "0o644"
+  ],
+  "tests/Protocol.Fixtures/legacy-1.0/clarification.jsonl": [
+    "f54c3ea600822fafc4eca6947dd0c3fd249556fd4d957f43d183ea5f2d841034",
+    "0o644"
+  ],
+  "tests/Protocol.Fixtures/legacy-1.0/guided.jsonl": [
+    "cea231b52d9af4438286df522143f907ceec5aa5d79cfdc976f93924b1692541",
+    "0o644"
+  ],
+  "tests/Protocol.Fixtures/sematrail-0.3.0/sui4-guide.txt": [
+    "4f2e549eb4ae46abffe88e02d663b6a9d6ca16aa279e9d2eac27b33a67486f7e",
+    "0o644"
+  ],
+  "tests/Protocol.Tests/Protocol.Tests.csproj": [
+    "3f7041cba7f01042d881f5be4ca9aa6451bd5656b20d847613f460ecf48398cd",
+    "0o644"
+  ],
+  "tests/Protocol.Tests/ProtocolTests.cs": [
+    "68eb65835318363094c697b6473a65db9a5c1c1e61fca430586c4c3846f798e1",
+    "0o644"
+  ],
+  "tests/SemaTrail.Map/Program.cs": [
+    "e2e5908946bcdc0fa28ce9cbeeaf881c8b0a77b7c9d3e2e401b82840372088ab",
+    "0o644"
+  ],
+  "tests/SemaTrail.Map/SemaTrail.Map.csproj": [
+    "35c0b82be2111b34193aeb3e6999b5a8699d71c0419ed2c96e4b740d7b4d1c96",
+    "0o644"
+  ],
+  "tests/SemaTrail.Tests/SemaTrail.Tests.csproj": [
+    "6b356540301c8b4f6ae4e38e7d0914cfa1e0faf414bf6285d8a25cb9d7d3ed9c",
+    "0o644"
+  ],
+  "tests/Wasm.Conformance/Program.cs": [
+    "e529815f6c62b44e5d62864762b1b4ed02f1e31a342b3e271a807505c924dc3c",
+    "0o644"
+  ],
+  "tests/Wasm.Conformance/SessionScenario.cs": [
+    "0ac270b79e1c2a3cc8dea4ae822e3acf2865c2bcebe1c225a43d8e487e74d569",
+    "0o644"
+  ],
+  "tests/Wasm.Conformance/Wasm.Conformance.csproj": [
+    "09a636fe394f182857a5327a67d0d2e9f376014caaebcab7c2458e99a9e5e97a",
+    "0o644"
+  ],
+  "tests/prod5-reference.cjs": [
+    "819205de4964ecc67404288540c3e86cefc90a2853f8982d47f65cfbb6804d86",
+    "0o644"
+  ],
+  "tests/prod6-acoustic.cjs": [
+    "5402c46bbf93539cb484a1acd6f094bf88f429438a8cb59614b2d3c35b5b0a41",
+    "0o644"
+  ],
+  "tests/run-all.sh": [
+    "b75062a2c54b4ed989c1b9a08c1a5a4df2051873e7ea68f6eb2f1275158b373e",
+    "0o755"
+  ],
+  "tests/run-e2e.sh": [
+    "414c4322e6c2aebccca6628a4f70172908461e290ef71c6bec2ea4c8b9a3c1b5",
+    "0o755"
+  ],
+  "tests/run-functional-map.sh": [
+    "192351b55665e9239d1beeeb07fbbd5a16a47c0147f53839a77df62713684e03",
+    "0o755"
+  ],
+  "tests/run-guide.sh": [
+    "b86694c5b393c70683b171cac92fe782e69f5859a438888bb2c4387ab32596c9",
+    "0o755"
+  ],
+  "tests/run-package-consumer.sh": [
+    "940d92a614bf1a983d9dc0ffefcd45ad275da81976cc58d80146c4c04c4b7730",
+    "0o755"
+  ],
+  "tests/run-sematrail-browser.sh": [
+    "96d8a1940566c785f4d204c200d220c4ed50451a913d7337f8ca2da515d4db65",
+    "0o755"
+  ],
+  "tests/run-sematrail-host.sh": [
+    "c6151ba6433568ffb889d6fa7a46d7b00c11a6b46d26b08146a95a23029a72ce",
+    "0o755"
+  ],
+  "tests/run-wasm-conformance.sh": [
+    "ff5ac8ee7ff1fb73fdf2a1fb6ff813ad7ce5d1335fc3c1d6fc86b95bb98a5e9b",
+    "0o755"
+  ],
+  "tests/sematrail-observe.mjs": [
+    "6b7c6a79d067fd315ca6e07999107b47c98f370cb2a1a155eb6ab07c734b7c28",
+    "0o644"
+  ],
+  "tests/stt5-capture.cjs": [
+    "521762c0e1985e2ba6d5ea1359ff43ee1d3142cda1b6c55b3f98da347110b5a2",
+    "0o644"
+  ],
+  "tests/stt5-minimal.cjs": [
+    "d2c37a298eba1ae8d1e2d850c428536aa9af2d5939d6a0f5f8b52327300ae741",
+    "0o644"
+  ],
+  "tools/bootstrap.sh": [
+    "ea48633ea2e68a3619aa1839cb208c5e13f7c74f50b06540035b6bd525a0b1d6",
+    "0o755"
+  ],
+  "tools/build-widget.sh": [
+    "3ae7a286e7d352d09841a7c5b810cde0f90d45dcf9ae38e109881314cd4be5f9",
+    "0o755"
+  ],
+  "tools/local-host/LocalHost.csproj": [
+    "2ba56d022ab3fe02f386cfcdca6e609311234bcdbaf7a9b861a79b142af0a810",
+    "0o644"
+  ],
+  "tools/local-host/Program.cs": [
+    "ba298074ea31d33ca47551fb13774e6ba39a74ec78166c573f0243d8e746793a",
+    "0o644"
+  ],
+  "tools/pack-dnet.sh": [
+    "d2a02bd62acd43cc9270806e31032fe9ca1d2116be9902f567b0ae325d24b57c",
+    "0o755"
+  ],
+  "tools/pack-sdk.sh": [
+    "835be82371b895ae415a7f3fa7bc8e9b752c8fd2e666c2f218dc7d3853138a53",
+    "0o755"
+  ],
+  "tools/prepare-sematrail.sh": [
+    "ad92e0d0abb1f50821e4c156645eb8f781260f7d4c90dae3b4e789483001d277",
+    "0o755"
+  ],
+  "tools/run-sample.sh": [
+    "6427653dd4c908db3d58a1ec3c59cfd15c6e9b7e2143dfe770cb7484b087d5b4",
+    "0o755"
+  ]
+}

@@ -1,0 +1,14 @@
+body { margin: 0; font-family: system-ui, sans-serif; }
+.dnet-desktop-content { overflow-y: auto; }
+.page { padding: 24px; min-height: 160vh; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.customer-grid { height: 440px; }
+.customer-form { display: grid; gap: 14px; }
+
+.guide-consent {
+    position: fixed; top: .5rem; right: 1rem; z-index: 1200;
+    max-width: min(29rem, 90vw); padding: .5rem; background: white; color: #19253d;
+    border: 1px solid #9cadc8; border-radius: .5rem; box-shadow: 0 2px 6px #19395726;
+}
+.guide-consent button { margin-right: .4rem; cursor: pointer; }
+.guide-consent span { display: block; font-size: .85rem; }

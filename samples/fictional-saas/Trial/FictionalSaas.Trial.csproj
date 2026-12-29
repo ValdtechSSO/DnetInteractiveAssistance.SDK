@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Mismo producto y mismo host. Solo la prueba local admite el rol externo. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);SEMATRAIL_TRIAL</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj" />
+    <ProjectReference Include="../../../src/InteractiveAssistance.Agent/InteractiveAssistance.Agent.csproj" />
+    <ProjectReference Include="../../../functional-map/src/FunctionalMap.Postgres/FunctionalMap.Postgres.csproj" />
+    <Compile Include="../Server/Program.cs;../Server/Catalog.cs;../Shared/BuildInfo.cs" />
+  </ItemGroup>
+</Project>

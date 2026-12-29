@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Procedimiento determinista e intérprete léxico, sin modelo de IA.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../InteractiveAssistance.Agent.Abstractions/InteractiveAssistance.Agent.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

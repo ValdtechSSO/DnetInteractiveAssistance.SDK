@@ -1,0 +1,18 @@
+[
+  {
+    "Locale": "es-ES",
+    "Question": "¿Cómo pulso el botón?",
+    "Title": "Pulsar el botón",
+    "Step": "Pulsa el botón para aumentar el contador.",
+    "Draft": "Pulsar botón",
+    "Voice": "Mónica"
+  },
+  {
+    "Locale": "en-US",
+    "Question": "How do I press the button?",
+    "Title": "Press the button",
+    "Step": "Press the button to increase the counter.",
+    "Draft": "Press button",
+    "Voice": "Samantha"
+  }
+]

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Revisión de narraciones</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#142e30;font:16px/1.5 system-ui,sans-serif}
+main{width:min(780px,94%);margin:38px auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.04em;margin:0}small,#meta,#cost{color:#466565}
+#locale{padding:5px 13px;border:1px solid #9dbbb4;border-radius:20px;font-weight:600}
+progress{display:block;width:100%;height:10px;accent-color:#077668;margin:15px 0}
+article{background:white;border:1px solid #d5e0dc;border-radius:18px;padding:clamp(16px,4vw,32px);margin:18px 0;box-shadow:0 6px 26px #15343207}
+#meta{font-size:14px;overflow-wrap:anywhere}h2{font-size:22px;letter-spacing:-.02em;white-space:pre-wrap;overflow-wrap:anywhere}
+button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #93afa9;border-radius:8px;padding:9px 14px;max-width:100%}
+button{cursor:pointer;font-weight:550}button:hover:enabled{background:#edf5f2}button:disabled,select:disabled{opacity:.55;cursor:default}
+.primary{color:white;background:#066b60;border-color:#066b60}.primary:hover:enabled{background:#024e49}
+audio{max-width:100%;flex:1;min-width:170px}fieldset{margin:22px 0;padding:14px 18px;border:1px solid #cfddd8;border-radius:12px}
+label{display:block;margin:7px 0}legend,label[for]{font-weight:550}input{accent-color:#066b60}
+textarea{width:100%;min-height:75px;resize:vertical}#warning{color:#9e3f09}#jump{max-width:45%}
+@media(max-width:480px){main{margin:16px auto}#jump{max-width:100%;width:100%;order:-1}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title"></h1><span id="locale"></span></header>
+<small id="edition" style="overflow-wrap:anywhere"></small><p id="cost"></p>
+<progress id="progress"></progress>
+<div class="line"><small id="count" aria-live="polite"></small><small id="done"></small></div>
+<article>
+<div id="meta"></div><h2 id="phrase" tabindex="-1"></h2>
+<div class="line" id="sound"><button class="primary" id="play"></button><audio controls preload="none" id="player"></audio></div>
+<p role="status" id="warning"></p>
+<fieldset id="checks"><legend id="legend"></legend></fieldset>
+<label for="note" id="hint"></label><textarea id="note" maxlength="2000"></textarea>
+<label for="choice" id="decision"></label><select id="choice"></select>
+</article>
+<nav><button id="prev"></button><select id="jump"></select><button id="next"></button></nav>
+<hr style="border:0;border-top:1px solid #c9d8d4;margin:25px 0">
+<div class="line"><small id="privacy"></small><button class="primary" id="download" disabled></button></div>
+</main>
+<script>
+"use strict";
+const data = /*INVENTORY*/;
+const es = data.Locale.startsWith("es"), t=(a,b)=>es?a:b, by=id=>document.getElementById(id);
+document.documentElement.lang=t("es","en");
+const rows=data.Items, answers=rows.map(()=>({decision:"",note:"",heard:false,checks:new Set()}));
+const kind={step:t("Paso","Step"),closing:t("Cierre","Closing"),dynamic:t("Mensaje dinámico","Dynamic message"),unverified:t("Sin verificar","Unverified")};
+const options={Approved:t("Aprobar audio","Approve audio"),Correct:t("Pedir corrección","Request correction"),TextOnly:t("Confirmar solo texto","Confirm text only")};
+let index=0,dirty=false;
+const player=by("player"),choice=by("choice"),jump=by("jump");
+document.title=by("title").textContent=t("Revisión de narraciones","Narration review");
+by("locale").textContent=data.Locale;
+by("edition").textContent=[data.AppId,data.AppVersion,data.Revision].join(" · ");
+const e=data.Estimate;
+by("cost").textContent=t("Clips nuevos","New clips")+" "+e.Missing+"  ·  "+t("Reutilizables","Reusable")+" "+e.Reusable+"  ·  "+t("Máximo previsto","Estimated maximum")+" "+e.MaxCost+" USD";
+by("prev").textContent=t("Anterior","Previous");
+by("next").textContent=t("Siguiente","Next");
+by("play").textContent=t("Escuchar","Listen");
+by("decision").textContent=t("Decisión","Decision");
+by("privacy").textContent=t("Revisión privada. Los cambios se guardan al descargar.","Private review. Download to save your decisions.");
+by("download").textContent=t("Descargar revisión","Download review");
+jump.setAttribute("aria-label",t("Ir a la referencia","Go to item"));
+rows.forEach((r,i)=>jump.add(new Option((i+1)+" · "+kind[r.Kind]+" · "+r.FeatureId,i)));
+function complete(a){return !!(a.decision && a.note.trim());}
+function refresh(){
+  const a=answers[index],checked=by("checks").querySelectorAll("input").length===a.checks.size;
+  choice.options[1].disabled=!checked || (!!rows[index].Asset && !a.heard);
+  if(choice.options[1].disabled && a.decision!=="Correct") a.decision="";
+  choice.value=a.decision;
+  const n=answers.filter(complete).length;
+  by("done").textContent=n+" / "+rows.length+t(" revisadas"," reviewed");
+  by("progress").max=rows.length;by("progress").value=n;
+  by("download").disabled=n!==rows.length;
+  jump.options[index].textContent=(complete(a)?"✓ ":"")+(index+1)+" · "+kind[rows[index].Kind]+" · "+rows[index].FeatureId;
+}
+function show(i){
+  player.pause();player.removeAttribute("src");player.load();
+  index=i;jump.value=i;
+  const r=rows[i],a=answers[i],audio=!!r.Asset;
+  by("count").textContent=t("Referencia ","Item ")+(i+1)+" / "+rows.length;
+  by("meta").textContent=[kind[r.Kind],r.FeatureId,r.StepId,r.WithPurpose&&t("Con introducción","With introduction"),r.Optional&&t("Opcional","Optional"),r.Asset?.Profile.Voice].filter(Boolean).join("  /  ");
+  by("phrase").textContent=r.Text||t("Solo texto en la aplicación","Text only in the application");
+  by("phrase").lang=data.Locale;
+  by("sound").hidden=!audio;by("sound").style.display=audio?"flex":"none";
+  by("warning").textContent=audio&&!a.heard?t("Escucha el clip completo antes de aprobar.","Listen to the complete clip before approving."):"";
+  by("legend").textContent=t("Comprobación en contexto","Check in context");
+  by("checks").replaceChildren(by("legend"));
+  const checks=audio?[t("Acción, paso y rótulos correctos","Correct action, step and labels"),t("Pronunciación y ritmo claros","Clear pronunciation and pace"),t("Números y negaciones fieles al texto","Numbers and negations match the text")]:[t("La explicación escrita funciona sin audio","The written explanation works without audio")];
+  checks.forEach((text,k)=>{
+    const label=document.createElement("label"),input=document.createElement("input");
+    input.type="checkbox";input.checked=a.checks.has(k);
+    input.onchange=()=>{dirty=true;if(input.checked)a.checks.add(k);else a.checks.delete(k);refresh()};
+    label.append(input," "+text);by("checks").append(label);
+  });
+  by("hint").textContent=audio?t("Acción entendida o corrección necesaria","Action understood or requested correction"):t("Motivo de la exclusión","Reason for exclusion");
+  by("note").value=a.note;
+  const good=audio?"Approved":"TextOnly";
+  choice.replaceChildren(new Option(t("Pendiente","Pending"),""),new Option(options[good],good),new Option(options.Correct,"Correct"));
+  by("prev").disabled=!i;by("next").disabled=i===rows.length-1;refresh();
+}
+by("play").onclick=async()=>{
+  const i=index;
+  player.src=rows[i].Asset.Sha256+".mp3";
+  try{await player.play()}catch{if(index===i)by("warning").textContent=t("No se pudo reproducir el archivo.","Could not play the file.")}
+};
+player.onended=()=>{
+  if(!player.ended||!rows[index].Asset||!player.currentSrc.endsWith(rows[index].Asset.Sha256+".mp3"))return;
+  if(player.played.length!==1||player.played.start(0)>.1||player.duration-player.played.end(0)>.15)return;
+  answers[index].heard=true;by("warning").textContent="";refresh();
+};
+by("note").oninput=()=>{dirty=true;answers[index].note=by("note").value;refresh()};
+choice.onchange=()=>{dirty=true;answers[index].decision=choice.value;refresh()};
+by("prev").onclick=()=>show(index-1);by("next").onclick=()=>show(index+1);
+jump.onchange=()=>show(Number(jump.value));
+by("download").onclick=()=>{
+  if(!answers.every(complete))return;
+  const result=rows.map((r,i)=>({Key:r.Key,Decision:answers[i].decision,Note:answers[i].note.trim()}));
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+  link.download="review-"+data.Locale+".json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);dirty=false;
+};
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue=true}});
+show(0);
+</script>
+</body></html>

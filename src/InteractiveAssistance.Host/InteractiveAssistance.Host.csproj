@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Sesiones autenticadas, política de servidor y bucle del agente.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SemaTrail.Contracts" />
+    <ProjectReference Include="../InteractiveAssistance.Transport/InteractiveAssistance.Transport.csproj" />
+    <ProjectReference Include="../InteractiveAssistance.Agent.Abstractions/InteractiveAssistance.Agent.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

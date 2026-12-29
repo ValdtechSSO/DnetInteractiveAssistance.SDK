@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>functionalmap</AssemblyName>
+    <!-- Herramienta de desarrollo y CI: ninguna aplicación la referencia. -->
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>functionalmap</ToolCommandName>
+    <!-- Un paquete por plataforma: cada uno lleva solo el Node de Playwright que usa "verify". dotnet elige el que corresponde al instalar. -->
+    <ToolPackageRuntimeIdentifiers>osx-arm64;linux-x64;win-x64</ToolPackageRuntimeIdentifiers>
+    <RuntimeIdentifiers>$(ToolPackageRuntimeIdentifiers)</RuntimeIdentifiers>
+    <PublishSelfContained>false</PublishSelfContained>
+    <SelfContained>false</SelfContained>
+    <!-- NU5111: los .ps1 son de Playwright; NuGet no tiene que ejecutarlos. -->
+    <NoWarn>$(NoWarn);NU5111</NoWarn>
+    <PackageId>InteractiveAssistance.FunctionalMap.Tool</PackageId>
+    <Description>Genera, audita, verifica y publica el catálogo de una aplicación a partir de su código.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Playwright" />
+    <ProjectReference Include="../FunctionalMap.Analyzer/FunctionalMap.Analyzer.csproj" />
+    <ProjectReference Include="../../../src/InteractiveAssistance.Agent.OpenAI/InteractiveAssistance.Agent.OpenAI.csproj" />
+    <ProjectReference Include="../FunctionalMap.Postgres/FunctionalMap.Postgres.csproj" />
+  </ItemGroup>
+  <!-- El verificador usa el controlador de navegador. Excluir los lanzadores de servicios
+       adicionales de Playwright y conservar el proceso de descarga de navegadores. -->
+  <Target Name="SelectBrowserDriverEntries" AfterTargets="CopyPlaywrightFilesToOutput">
+    <ItemGroup>
+      <Content Remove="@(Content)" Condition="'%(Content.NuGetPackageId)' == 'Microsoft.Playwright'
+          and $([System.String]::Copy('%(Content.RecursiveDir)').Replace('\', '/').Equals('lib/entry/'))
+          and '%(Content.Filename)' != 'oopBrowserDownload'" />
+    </ItemGroup>
+  </Target>
+</Project>

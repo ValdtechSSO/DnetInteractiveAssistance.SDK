@@ -1,0 +1,9 @@
+[
+  {"id":"crear-proceso","es":["diseñar flujo de trabajo","crear flujo de trabajo"],"en":["design workflow","create workflow"]},
+  {"id":"que-es-activo","es":["proceso en marcha"],"en":["running process"]},
+  {"id":"customers.create","es":["registrar cliente","alta de cliente"],"en":["register customer","customer registration"]},
+  {"id":"customers.export","es":["clientes CSV"],"en":["customer CSV"]},
+  {"id":"account.password","es":["recuperar clave","olvidar clave"],"en":["recover password","forgot password"]},
+  {"id":"billing.invoice","es":["crear fact."],"en":["create inv."]},
+  {"id":"billing.export","es":["exportar fact."],"en":["export inv."]}
+]

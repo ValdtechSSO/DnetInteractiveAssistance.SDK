@@ -1,0 +1,29 @@
+<div class="ia-dictation" role="group" aria-label="@Label("Dictado", "Dictation")">
+    <span class="ia-dictation-status" id="ia-dictation-status" role="status">@Status()</span>
+    @if (stage.Value == Stage.Recording) {
+        <span class="ia-timer" role="timer" aria-label="@Label("Tiempo restante", "Time remaining")">@(seconds.Value + " s")</span>
+    }
+    @if (stage.Value == Stage.Recording) {
+        <button type="button" class="ia-finish" @ref="finishButton" @onclick="Finish">@Label("Terminar", "Finish")</button>
+    }
+    @if (stage.Value == Stage.Review) {
+        <label class="ia-review">@Label("Borrador", "Draft")
+            <textarea @ref="editor" class="ia-draft" rows="2" autocomplete="off" @bind="draft" @oninput="Edited"></textarea>
+        </label>
+    }
+    @if (stage.Value == Stage.Review && service.Validation(draft.Value) is not null) {
+        <div class="ia-validation" role="alert">@(service.Validation(draft.Value) ?? "")</div>
+    }
+    @if (stage.Value == Stage.Review) {
+        <button type="button" class="ia-confirm" aria-disabled="@(checking.Value || service.Validation(draft.Value) is not null ? "true" : "false")" @onclick="Confirm">@ConfirmLabel()</button>
+    }
+    @if (stage.Value == Stage.Review) {
+        <button type="button" class="ia-again" @onclick="Start">@Label("Regrabar", "Record again")</button>
+    }
+    @if (stage.Value == Stage.Idle) {
+        <button type="button" class="ia-dictate" @ref="startButton" aria-describedby="ia-dictation-status" @onclick="Start">@Label("Dictar", "Dictate")</button>
+    }
+    @if (stage.Value != Stage.Idle) {
+        <button type="button" class="ia-discard" @onclick="Discard">@Label("Cancelar", "Cancel")</button>
+    }
+</div>

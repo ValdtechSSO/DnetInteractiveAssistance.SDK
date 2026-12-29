@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>InteractiveAssistance.FunctionalMap.Postgres</PackageId>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Description>Catálogo versionado en PostgreSQL y consulta exacta y léxica para el host.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="../FunctionalMap.Contracts/FunctionalMap.Contracts.csproj" />
+    <EmbeddedResource Include="migrations/*.sql" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

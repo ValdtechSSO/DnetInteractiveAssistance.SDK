@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Contratos del agente y del conocimiento de producto.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/UnicodeText.cs" Link="UnicodeText.cs" />
+    <PackageReference Include="SemaTrail.Contracts" />
+  </ItemGroup>
+</Project>

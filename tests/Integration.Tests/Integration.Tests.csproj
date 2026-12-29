@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Browser/InteractiveAssistance.Browser.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Transcription/InteractiveAssistance.Transcription.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Transcription.AspNetCore/InteractiveAssistance.Transcription.AspNetCore.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Narration/InteractiveAssistance.Narration.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Narration.AspNetCore/InteractiveAssistance.Narration.AspNetCore.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Agent/InteractiveAssistance.Agent.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Agent.Jev/InteractiveAssistance.Agent.Jev.csproj" />
+    <ProjectReference Include="../../src/InteractiveAssistance.Agent.OpenAI/InteractiveAssistance.Agent.OpenAI.csproj" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

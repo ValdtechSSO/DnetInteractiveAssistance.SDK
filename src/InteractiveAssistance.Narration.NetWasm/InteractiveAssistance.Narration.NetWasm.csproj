@@ -1,0 +1,14 @@
+<Project Sdk="NetWasm.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>Library</OutputType>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Reproducción opcional de clips privados en el navegador para Guided.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi" />
+    <ProjectReference Include="../InteractiveAssistance.Browser/InteractiveAssistance.Browser.csproj" />
+    <NwUiAsset Include="../../interop/browser-bridge/narration.mjs" AssetPath="narration.mjs" Module="interactiveassistance.narration" />
+  </ItemGroup>
+</Project>
