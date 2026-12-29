@@ -2,7 +2,7 @@
 
 This source release contains no external binaries. The table records the reference macOS ARM64 restore, including test tools and transitive packages. Additional platform packages may apply. Check the licenses shipped with your resolved versions before redistributing binaries, in particular the CLI with Playwright, its Node driver and browser downloads.
 
-The core route uses [SemaTrail 0.7.0](https://github.com/ValdtechSSO/SemaTrail/blob/b9a76ea2b05b011575fd79013a13ddc0dd0c3207/LICENSING.md). The optional UI route uses [Dnet.NetWasm terms](https://github.com/ValdtechSSO/DnetNetWasmUI/blob/f0886cfe8b405bf095b79c679fdfd1f140340b0c/LICENSE.txt), NetWasm.UI and the NetWasm SDK. Review the NetWasm Community License in the SDK package before using that toolchain. The SDK license does not replace these terms.
+The core route uses [SemaTrail 0.7.0](https://github.com/ValdtechSSO/SemaTrail/blob/b9a76ea2b05b011575fd79013a13ddc0dd0c3207/LICENSING.md). The optional UI route uses [Dnet.NetWasm terms](https://github.com/ValdtechSSO/DnetNetWasmUI/blob/f0886cfe43ae5da2e57a76486003ef342c78e52d/LICENSE.txt), NetWasm.UI and the NetWasm SDK. Review the NetWasm Community License in the SDK package before using that toolchain. The SDK license does not replace these terms.
 
 Separately installed tools include Git, Bash, Python, the .NET SDK and runtimes, Node, Chromium, Docker, PostgreSQL and optional FFmpeg. Use of external speech or model services requires separate terms. The source archive includes no vendor accounts, models, recordings or hosted services.
 
