@@ -1,5 +1,11 @@
 # Changes
 
+## 0.1.0-preview.4
+
+- Dictation now discards a recording after about eight seconds of digital silence when the audio context is running. A silent track no longer keeps the microphone open until the recording limit.
+- Added a regression test with a synthetic silent track. Manual stop remains available when the meter cannot run.
+- [Upgrade and rollback / Actualización y reversión](docs/upgrade.md)
+
 ## 0.1.0-preview.3
 
 - Updated NetWasm.Sdk to 0.18.1 and NwUi to 0.25.0 with matching Dnet controls. Build directly from the source ZIP and publish the minimal example after a full bootstrap.
