@@ -32,14 +32,14 @@ function listen(d, stream) {
     d.audio.createMediaStreamSource(stream).connect(analyser);
     void d.audio.resume().catch(() => {});
     const samples = new Float32Array(analyser.fftSize), detect = silenceDetector();
-    let seen = false, last = performance.now();
+    let last = performance.now();
     d.meter = setInterval(() => {
       const now = performance.now(), ms = Math.min(now - last, 4 * silence.step);
       last = now;
       analyser.getFloatTimeDomainData(samples);
       const level = Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length);
-      // Un medidor que solo ha dado ceros no funciona: no decide nada.
-      if (!(seen ||= level > 0)) return;
+      // Digital silence is valid input. A suspended context cannot measure it.
+      if (d.audio?.state !== "running" || !Number.isFinite(level)) return;
       const verdict = detect(level, ms);
       if (verdict === "silence") finish(d);
       else if (verdict) d.cancel?.(verdict);

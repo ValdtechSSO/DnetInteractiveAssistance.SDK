@@ -12,6 +12,7 @@ const cases = {
   "se para tras dejar de hablar": { voice: [[0.3, 1.8]], end: [3.5, 5], reason: "" },
   "respeta una pausa corta": { voice: [[0.3, 1.3], [2.8, 3.8]], end: [5.5, 7], reason: "" },
   "con ruido de fondo": { voice: [[0.5, 2]], noise: 0.004, end: [3.7, 5.4], reason: "" },
+  "silencio digital": { voice: [], noise: 0, end: [7.7, 9.8], reason: "empty" },
   "un golpe no es voz": { voice: [[0.5, 0.6]], noise: 0.002, end: [7.7, 9.8], reason: "empty" },
   "terminar a mano": { voice: [[0, 9]], manual: 1.5, end: [1.4, 2.5], reason: "" },
   "sin medidor no decide": { voice: [[0, 1]], blind: true, manual: 4, end: [3.9, 5], reason: "" },

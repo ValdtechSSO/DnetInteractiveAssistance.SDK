@@ -104,7 +104,7 @@
     "0o644"
   ],
   "docs/tinyasr.md": [
-    "fa519557f37c696bda3caa40dbb250eb698ace68d7a5ef4de077cc683c30193c",
+    "9c64e3e9e01524b5f19a630d1a0998b56dc3d6d7ae76a528058f3a858d6828d1",
     "0o644"
   ],
   "docs/upgrade.md": [
@@ -340,7 +340,7 @@
     "0o644"
   ],
   "interop/browser-bridge/dictation.mjs": [
-    "e02758119c1c1e19fa6335b2d3bb4e4bf5f53f8e2e744b54f23c9ce65886d60a",
+    "39824708b5bd5e3adfb9ef3da55336b5006a978c352edd0a32ea82dceaac7925",
     "0o644"
   ],
   "interop/browser-bridge/narration.mjs": [
@@ -1192,7 +1192,7 @@
     "0o644"
   ],
   "tests/dictation-silence.cjs": [
-    "3e32578867df7d6c59d4ec8cd238f82237c05775f78c8b3d440dd5912533b602",
+    "41ca406831adf05d7f3a468320b5b0ec57f96bebe457a055bfcc1e9ec31ee747",
     "0o644"
   ],
   "tests/prod5-reference.cjs": [

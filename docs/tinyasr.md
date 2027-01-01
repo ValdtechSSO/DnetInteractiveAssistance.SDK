@@ -64,4 +64,12 @@ globalThis[Symbol.for("interactiveassistance.dictation")] = {
 - La caché `interactiveassistance.tinyasr.v10` solo contiene recursos públicos del motor. Puede borrarse con `await caches.delete("interactiveassistance.tinyasr.v10")`. Si el navegador impide guardar los archivos, volverá a solicitar la descarga cuando falten. No almacenes audios, borradores o términos en registros ni en esa caché.
 - «Terminar», o dos segundos de silencio después de hablar, cierra las pistas y libera la reserva antes de decodificar el clip a PCM mono de 16 kHz. El worker procesa un solo intento y se destruye al responder o cancelar. Se mantienen los límites de 30 s y 2 MiB. Cambiar de contexto, perder la sesión u ocultar la página invalida el intento y la revisión.
 
+## 4. Comprobar la captura
+
+Con el medidor activo, ocho segundos sin habla descartan el intento y liberan las pistas incluso cuando la señal es silencio digital. Tras detectar habla, el cierre automático espera dos segundos de silencio. Si el navegador no puede medir, usa «Terminar» o «Cancelar». El límite de 30 segundos permanece activo. La revisión del borrador es obligatoria en los dos modos.
+
+Desde las fuentes del SDK preparadas con las dependencias de interfaz ejecuta `node tests/dictation-silence.cjs chromium webkit` con Playwright disponible mediante `PLAYWRIGHT_PACKAGE`. La prueba usa señales sintéticas y el grabador del navegador. Para probar reconocimiento real, configura `TINYASR_ASSETS` con el directorio de los cuatro recursos verificados y ejecuta `bash tests/run-media-widget.sh`. Este segundo recorrido usa el widget compilado, Chromium y clips sintéticos. En macOS puede crearlos con las voces locales Mónica y Samantha y FFmpeg. Sin ese directorio se omite el reconocimiento.
+
+La narración se activa con su propio control. El dictado local solo descarga recursos del mismo origen tras el consentimiento. La consulta de texto confirmada viaja al host de asistencia. Si eliges un transcriptor remoto en otra instalación, el servidor recibe la grabación al finalizar para obtener el borrador, antes de confirmar la pregunta. Mantén su clave y los límites de gasto en el servidor. Cancelar después del envío descarta el resultado y puede dejar consumo facturable.
+
 Comprueba con tus idiomas, formatos y dispositivos que se reconocen nombres, cantidades, negaciones y siglas antes de habilitar el proveedor. El resultado depende del dispositivo y del vocabulario. Conserva la revisión manual.
