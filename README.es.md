@@ -4,9 +4,9 @@
 
 El usuario pregunta cómo completar una tarea. El host interpreta su intención, selecciona una guía autorizada e indica al widget qué control señalar. La persona hace clic y la guía comprueba el resultado. El modo de texto funciona sin credenciales de IA ni editor privado.
 
-**0.1.0-preview.3 · Vista previa de fuentes.** Si tienes un ZIP, sigue [estas instrucciones](release/README.md). Los paquetes se crean en local.
+**0.1.0-preview.4 · Vista previa de fuentes.** Si tienes un ZIP, sigue [estas instrucciones](release/README.md). Los paquetes se crean en local.
 
-[Actualizar desde preview.2](docs/upgrade.md#español) · [Dictado local](docs/tinyasr.md) · [Puentes del navegador](interop/JS_INTEROP_INVENTORY.md)
+[Actualizar desde preview.2 o preview.3](docs/upgrade.md#español) · [Dictado local](docs/tinyasr.md) · [Puentes del navegador](interop/JS_INTEROP_INVENTORY.md)
 
 ## Probar el núcleo
 

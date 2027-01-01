@@ -4,9 +4,9 @@
 
 Guide people through a real UI. The host chooses a step from a reviewed map, the widget points to a control and the user acts. The guide checks the resulting state before moving on. Text guidance works with a lexical interpreter, without model credentials or a hosted editor.
 
-**0.1.0-preview.3 · Source preview.** Build packages locally. For an extracted source ZIP, follow [the release notes](release/README.md) first.
+**0.1.0-preview.4 · Source preview.** Build packages locally. For an extracted source ZIP, follow [the release notes](release/README.md) first.
 
-[Upgrade from preview.2](docs/upgrade.md) · [Local dictation](docs/tinyasr.md) · [Browser bridges](interop/JS_INTEROP_INVENTORY.md)
+[Upgrade from preview.2 or preview.3](docs/upgrade.md) · [Local dictation](docs/tinyasr.md) · [Browser bridges](interop/JS_INTEROP_INVENTORY.md)
 
 ## Try the core
 

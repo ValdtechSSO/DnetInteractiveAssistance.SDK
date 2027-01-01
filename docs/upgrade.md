@@ -1,10 +1,12 @@
-# Upgrading from preview.2 / Actualizar desde preview.2
+# Upgrade to preview.4 / Actualizar a preview.4
 
 [Español](#español) · [Compatibility / Compatibilidad](compatibility.md) · [Packages / Paquetes](nuget/README.md)
 
 ## English
 
-Keep the previous UI, server, map and widget together for rollback. Extract the verified preview.3 source ZIP into an empty directory or check out its tag. Use a fresh dependency directory because preview.2 pins a different controls revision. Run these commands from the SDK root.
+**From preview.3** · Rebuild and redeploy the dictation-enabled client with preview.4. For a standalone widget use `IA_DICTATION=true tools/build-widget.sh` after bootstrap and keep your existing provider options. Replace the whole widget directory, including the browser bridge, and invalidate cached assets. The protocol and map format are unchanged. Test a silent input for eight seconds and check that capture stops without a transcript.
+
+Keep the previous UI, server, map and widget together for rollback. Extract the verified preview.4 source ZIP into an empty directory or check out its tag. Use a fresh dependency directory because preview.2 pins a different controls revision. Run these commands from the SDK root.
 
 ```bash
 python3 release/check.py
@@ -24,7 +26,9 @@ tools/build-widget.sh
 
 ## Español
 
-Conserva juntos el cliente, el servidor, el mapa y el widget anteriores para poder volver atrás. Extrae el ZIP verificado de preview.3 en una carpeta vacía o usa su etiqueta de Git. Ejecuta las órdenes de arriba desde la raíz. Usa una carpeta nueva de dependencias porque cambia la revisión de los controles.
+**Desde preview.3** · Recompila y despliega el cliente con dictado usando preview.4. Para el widget independiente ejecuta `IA_DICTATION=true tools/build-widget.sh` tras preparar las dependencias y conserva las opciones del proveedor. Sustituye la carpeta completa, incluido el puente del navegador, e invalida la caché. El protocolo y el formato del mapa se mantienen. Prueba ocho segundos de silencio y comprueba que la captura termina sin transcripción.
+
+Conserva juntos el cliente, el servidor, el mapa y el widget anteriores para poder volver atrás. Extrae el ZIP verificado de preview.4 en una carpeta vacía o usa su etiqueta de Git. Ejecuta las órdenes de arriba desde la raíz. Usa una carpeta nueva de dependencias si vienes de preview.2, que usa otra revisión de los controles.
 
 1. Actualiza el cliente a NetWasm.Sdk 0.18.1, NwUi 0.25.0 y los controles Dnet de la [matriz](compatibility.md). El rango de NwUi 0.22 es incompatible. Cambia el valor `false` de `NetWasmTypeNames` por `ExceptionTypeNamesOnly`. Release comprueba la versión y la ruta del compilador.
 2. Añade `artifacts/local-nuget` al consumidor. Lee la versión completa del SDK en `artifacts/sdk-version` y la de Dnet en `Directory.Local.props`. Las versiones incluyen una huella de las fuentes. Actualiza juntos los paquetes y la CLI de FunctionalMap. Restaura y recompila el cliente y el host. SemaTrail sigue en 0.7.0.
