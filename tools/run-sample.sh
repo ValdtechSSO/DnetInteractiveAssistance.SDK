@@ -4,13 +4,15 @@
 # No necesita Docker ni base de datos. Antes hay que ejecutar una vez tools/pack-dnet.sh <checkout-dnet>.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[[ -f Directory.Local.props ]] || { echo "Falta empaquetar Dnet: tools/pack-dnet.sh ../DnetNetWasmUI" >&2; exit 1; }
+[[ -f Directory.Local.props ]] || { echo "Falta empaquetar Dnet: tools/bootstrap.sh full /ruta/de/dependencias" >&2; exit 1; }
 saas=samples/fictional-saas; port="${PORT:-5199}"; mkdir -p artifacts
 step() { echo "$1…"; shift; "$@" > artifacts/build.log 2>&1 || { cat artifacts/build.log >&2; exit 1; }; }
 step "Publicando el cliente WebAssembly" dotnet publish "$saas/Client" -c Release -v quiet -nologo
 step "Compilando el servidor" dotnet build "$saas/Server" -c Release -v quiet -nologo
+revision=archive
+if [[ -e .git ]]; then revision="$(git rev-parse HEAD)"; fi
 step "Generando el mapa desde el código" dotnet run --project functional-map/src/FunctionalMap.Cli -- analyze \
-    --project "$saas/Client/FictionalSaas.Client.csproj" --repo . --app fictional-saas --version "$(sed -n 's|.*AppVersion = "\(.*\)".*|\1|p' "$saas/Shared/BuildInfo.cs")" --revision "$(git rev-parse HEAD)" --out artifacts/map.json
+    --project "$saas/Client/FictionalSaas.Client.csproj" --repo . --app fictional-saas --version "$(sed -n 's|.*AppVersion = "\(.*\)".*|\1|p' "$saas/Shared/BuildInfo.cs")" --revision "$revision" --out artifacts/map.json
 echo
 echo "  Guía:                 http://127.0.0.1:$port/login/editor"
 echo "  Demostración:         http://127.0.0.1:$port/login/demo"

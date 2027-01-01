@@ -37,6 +37,6 @@ if [[ $1 == core ]]; then
     dotnet test tests/Core.Tests -c Release
     exit
 fi
-checkout DnetNetWasmUI f0886cfe43ae5da2e57a76486003ef342c78e52d
+checkout DnetNetWasmUI 9483396307623321fce448f5a088f03ead4e9868
 tools/pack-dnet.sh "$work/DnetNetWasmUI"
 tools/pack-sdk.sh

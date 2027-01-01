@@ -18,24 +18,28 @@
                         <strong>@strings.Title</strong>
                         <p class="ia-status" role="status">@Status()</p>
                     </div>
-                    <button @ref="move" type="button" class="ia-move" aria-label="@strings.Move" title="@strings.Move" @onclick="NextCorner" @onkeydown="MoveKey">⠿</button>
+                    <button @ref="move" type="button" class="ia-move" aria-label="@strings.Move" title="@strings.Move" @onclick="NextCorner" @onkeydown="MoveKey"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM15 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM9 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM15 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM9 16.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM15 16.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" /></svg></button>
                 </div>
-                @if (spot.Value is not null) {
-                    <button type="button" class="ia-auto" aria-label="@strings.PlaceAutomatically" title="@strings.PlaceAutomatically" @onclick="PlaceAutomatically">↺</button>
+                @if (service.Voice is not null) {
+                    <div class="ia-voice" role="group" aria-label="@VoiceLabel("Narración", "Narration")">
+                        <span class="ia-sr" role="status">@VoiceAnnouncement()</span>
+                        <button type="button" class="ia-speak" aria-pressed="@(VoiceOn() ? "true" : "false")" aria-label="@SpeakLabel()" title="@SpeakLabel()" @onclick="ToggleVoice">
+                            <svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="@SpeakIcon()" /></svg>
+                        </button>
+                    </div>
                 }
-                <button type="button" class="ia-close" aria-label="@strings.Close" @onclick="Toggle">×</button>
+                @if (spot.Value is not null) {
+                    <button type="button" class="ia-auto" aria-label="@strings.PlaceAutomatically" title="@strings.PlaceAutomatically" @onclick="PlaceAutomatically"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 5v14h18V5zm16 12H5V7h14zM12 11h5v4h-5z" /></svg></button>
+                }
+                <button type="button" class="ia-close" aria-label="@strings.Close" title="@strings.Close" @onclick="Toggle"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z" /></svg></button>
             </header>
-            @if (service.Voice is not null) {
-                <div class="ia-voice" role="group" aria-label="@VoiceLabel("Narración", "Narration")">
-                    <span class="ia-sr" role="status">@VoiceAnnouncement()</span>
-                    <button type="button" class="ia-speak" aria-pressed="@(VoiceOn() ? "true" : "false")" @onclick="ToggleVoice">@(VoiceOn() ? VoiceLabel("Silenciar", "Mute") : VoiceLabel("Activar voz", "Enable voice"))</button>
-                    @if (VoiceOn()) {
-                        <div class="ia-sound-controls">
-                            <button type="button" class="ia-repeat" @onclick="RepeatVoice">@ReplayLabel()</button>
-                            <button type="button" class="ia-volume" aria-label="@(VoiceLabel("Volumen ", "Volume ") + Volume())" @onclick="CycleVolume">@Volume()</button>
-                            <button type="button" class="ia-speed" aria-label="@(VoiceLabel("Velocidad ", "Speed ") + Speed())" @onclick="CycleSpeed">@Speed()</button>
-                        </div>
-                    }
+            @if (VoiceOn()) {
+                <div class="ia-sound-controls" role="group" aria-label="@VoiceLabel("Sonido", "Sound")">
+                    <button type="button" class="ia-repeat" aria-label="@ReplayLabel()" title="@ReplayLabel()" @onclick="RepeatVoice">
+                        <svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="@ReplayIcon()" /></svg>
+                    </button>
+                    <button type="button" class="ia-volume" aria-label="@(VoiceLabel("Volumen ", "Volume ") + Volume())" title="@VoiceLabel("Volumen", "Volume")" @onclick="CycleVolume"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z" /></svg>@Volume()</button>
+                    <button type="button" class="ia-speed" aria-label="@(VoiceLabel("Velocidad ", "Speed ") + Speed())" title="@VoiceLabel("Velocidad", "Speed")" @onclick="CycleSpeed"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z" /></svg>@Speed()</button>
                 </div>
             }
             <div class="ia-log" role="log" aria-live="@(VoiceOn() ? "off" : "polite")" tabindex="0" aria-label="@strings.Title">
@@ -48,26 +52,27 @@
                     }
                 </div>
             </div>
-            @render(service.Dictation?.Content)
             @if (question.Value.Length > 0 && service.Validation(question.Value) is not null) {
                 <div class="ia-validation" role="alert">@(service.Validation(question.Value) ?? "")</div>
             }
             <div class="ia-ask">
                 <input @ref="input" type="text" class="ia-input" aria-label="@strings.Placeholder" placeholder="@strings.Placeholder" @bind="question" @oninput="Edited" @onkeydown="InputKey" />
-                <button type="button" class="ia-send" aria-label="@strings.Send" title="@strings.Send" @onclick="Ask">
+                @* El micrófono y enviar comparten sitio: assistance.css muestra uno u otro según haya texto. *@
+                @render(service.Dictation?.Content)
+                <button type="button" class="ia-send" aria-label="@strings.Send" title="@strings.Send" @onclick="Send">
                     <svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M13.2 5.2l-1.4 1.4 4.4 4.4H4v2h12.2l-4.4 4.4 1.4 1.4L20 12z" /></svg>
                 </button>
             </div>
             @if (Running()) {
                 <div class="ia-controls">
                     @if (service.Visuals.Highlight.Value is not null) {
-                        <button type="button" class="ia-goto" @onclick="GoToControl">@strings.GoToControl</button>
+                        <button type="button" class="ia-goto" title="@strings.GoToControl" @onclick="GoToControl"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3A9 9 0 0 0 13 3.06V1h-2v2.06A9 9 0 0 0 3.06 11H1v2h2.06A9 9 0 0 0 11 20.94V23h2v-2.06A9 9 0 0 0 20.94 13H23v-2zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" /></svg><span class="ia-sr">@strings.GoToControl</span></button>
                     }
+                    <button type="button" class="ia-pause" title="@PauseLabel()" @onclick="PauseOrResume"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="@PauseIcon()" /></svg><span class="ia-sr">@PauseLabel()</span></button>
+                    <button type="button" class="ia-stop" title="@strings.Stop" @onclick="Stop"><svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7.5 6h9A1.5 1.5 0 0 1 18 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 16.5v-9A1.5 1.5 0 0 1 7.5 6z" /></svg><span class="ia-sr">@strings.Stop</span></button>
                     @if (service.State.Value == SessionState.WaitingForUser) {
-                        <button type="button" class="ia-next" @onclick="service.SkipStep">@strings.Next</button>
+                        <button type="button" class="ia-next" @onclick="service.SkipStep">@strings.Next<svg class="ia-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9.3 6 8 7.3l4.7 4.7L8 16.7 9.3 18l6-6z" /></svg></button>
                     }
-                    <button type="button" class="ia-pause" @onclick="PauseOrResume">@(service.State.Value == SessionState.Paused ? strings.Resume : strings.Pause)</button>
-                    <button type="button" class="ia-stop" @onclick="Stop">@strings.Stop</button>
                 </div>
             }
             <p class="ia-note">@strings.Note</p>

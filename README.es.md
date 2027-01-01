@@ -1,10 +1,12 @@
 # SDK de asistencia interactiva
 
-[English](README.md) · [Implementaciones](https://sematrail.com/es/implementations) · [Licencias](LICENSING.md) · [Seguridad](SECURITY.md)
+[English](README.md) · [Implementaciones](https://sematrail.com/es/implementations) · [Licencias](LICENSING.md) · [Seguridad](SECURITY.md) · [NetWasm](docs/compatibility.md)
 
 El usuario pregunta cómo completar una tarea. El host interpreta su intención, selecciona una guía autorizada e indica al widget qué control señalar. La persona hace clic y la guía comprueba el resultado. El modo de texto funciona sin credenciales de IA ni editor privado.
 
-**0.1.0-preview.2 · Vista previa de fuentes.** Parte de un clon Git. Si tienes un ZIP, sigue [estas instrucciones](release/README.md). Los paquetes se crean en local.
+**0.1.0-preview.3 · Vista previa de fuentes.** Si tienes un ZIP, sigue [estas instrucciones](release/README.md). Los paquetes se crean en local.
+
+[Actualizar desde preview.2](docs/upgrade.md#español) · [Dictado local](docs/tinyasr.md) · [Puentes del navegador](interop/JS_INTEROP_INVENTORY.md)
 
 ## Probar el núcleo
 
@@ -17,7 +19,7 @@ tools/bootstrap.sh core "$deps"
 
 ## Ejecutar la aplicación
 
-Consulta primero las [condiciones de las dependencias adicionales](THIRD_PARTY.md). El entorno de referencia usa macOS ARM64, NetWasm.Sdk 0.17.0, NwUi 0.22.0, Python 3.11+, Node 24, curl, unzip y shasum, además de las herramientas anteriores. La instalación completa obtiene una revisión pública de Dnet con soporte de ayuda.
+Consulta primero las [condiciones de las dependencias adicionales](THIRD_PARTY.md). El entorno de referencia usa macOS ARM64, NetWasm.Sdk 0.18.1, NwUi 0.25.0, Python 3.11+, Node 24, curl, unzip y shasum, además de las herramientas anteriores. La instalación completa obtiene una revisión pública de Dnet con soporte de ayuda.
 
 ```bash
 deps="$(mktemp -d)"

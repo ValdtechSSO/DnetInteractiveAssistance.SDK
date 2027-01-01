@@ -85,10 +85,10 @@ public sealed class DictationResult
             ? new(id, null, error) : throw new ArgumentOutOfRangeException(nameof(error));
 }
 
-/// <summary>Canal privado HTTPS de una superficie. Solo se solicita tras abrir Guided y por acción expresa.</summary>
+/// <summary>Dictado local o por canal privado HTTPS. Solo se solicita tras abrir Guided y por acción expresa.</summary>
 public interface IDictationService
 {
-    /// <summary>Usa la prueba de enlace de un solo uso de la aplicación. Devuelve null si se deniega.</summary>
+    /// <summary>Prepara un intento local o valida la prueba de enlace remota. Devuelve null si se deniega.</summary>
     Task<IDictationPermission?> AuthorizeAsync(DictationId id, string locale, CancellationToken ct);
 }
 
@@ -105,6 +105,6 @@ public interface IDictationPermission : IAsyncDisposable
     DateTimeOffset Expires { get; }
     /// <summary>Se cancela también al perder la conexión o la supervisión.</summary>
     CancellationToken Revoked { get; }
-    /// <summary>Envía un clip terminado por HTTPS. Sin reintentos, órdenes ni mensajes de sesión.</summary>
+    /// <summary>Transcribe un clip terminado. Sin reintentos, órdenes ni mensajes de sesión.</summary>
     Task<DictationResult> TranscribeAsync(DictationClip clip, CancellationToken ct);
 }

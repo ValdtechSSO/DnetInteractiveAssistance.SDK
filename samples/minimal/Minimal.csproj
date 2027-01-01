@@ -1,5 +1,5 @@
 <Project Sdk="NetWasm.Sdk">
-  <!-- La app Dnet más pequeña, con el SDK instalado desde sus paquetes. Se compila fuera del repositorio con tests/run-package-consumer.sh, que la mide
+  <!-- La app Dnet más pequeña, con el SDK instalado desde sus paquetes. Compila tras tools/bootstrap.sh full. tests/run-package-consumer.sh la mide fuera del repositorio
        también con -p:Assistance=false para saber cuánto añade el SDK. -->
   <PropertyGroup>
     <TargetFramework>net10.0-netwasm</TargetFramework>
@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
     <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
-    <NetWasmTypeNames>false</NetWasmTypeNames>
+    <NetWasmTypeNames>ExceptionTypeNamesOnly</NetWasmTypeNames>
     <Assistance Condition="'$(Assistance)' == ''">true</Assistance>
     <DefineConstants Condition="'$(Assistance)' == 'true'">$(DefineConstants);ASSISTANCE</DefineConstants>
     <DefineConstants Condition="'$(Narration)' == 'true'">$(DefineConstants);NARRATION</DefineConstants>
@@ -23,6 +23,7 @@
     <PackageReference Include="Dnet.NetWasm.Assistance" />
     <PackageReference Include="InteractiveAssistance.Browser.NetWasm" />
     <PackageReference Condition="'$(Narration)' == 'true'" Include="InteractiveAssistance.Narration.NetWasm" />
-    <PackageReference Condition="'$(Dictation)' == 'true'" Include="InteractiveAssistance.Dictation.NetWasm" />
+    <PackageReference Condition="'$(Dictation)' == 'true' and '$(TinyASR)' != 'true'" Include="InteractiveAssistance.Dictation.NetWasm" />
+    <PackageReference Condition="'$(Dictation)' == 'true' and '$(TinyASR)' == 'true'" Include="InteractiveAssistance.Dictation.TinyASR" />
   </ItemGroup>
 </Project>

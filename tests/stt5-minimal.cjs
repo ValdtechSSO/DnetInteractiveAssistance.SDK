@@ -47,8 +47,29 @@ async function smoke(browser, variant) {
             assert.equal(await page.locator(".ia-toggle").count(), 0);
             assert.deepEqual(frames, []);
         } else {
-            await page.click(".ia-toggle");
-            await page.waitForSelector(".ia-input");
+            const toggle = page.locator(".ia-toggle");
+            await toggle.press("Enter");
+            await page.locator(".ia-input:focus").waitFor();
+            if (variant === "full") {
+                assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+                for (const control of ["move", "close"]) {
+                    assert.ok((await page.locator(".ia-" + control).getAttribute("aria-label"))?.trim());
+                }
+                const panel = page.locator(".ia-panel");
+                const before = await panel.boundingBox();
+                await page.press(".ia-move", "Space");
+                await page.waitForFunction(([x, y]) => {
+                    const now = document.querySelector(".ia-panel").getBoundingClientRect();
+                    return Math.abs(now.x - x) + Math.abs(now.y - y) > 10;
+                }, [before.x, before.y]);
+                await page.press(".ia-auto", "Enter");
+                await page.locator(".ia-move:focus").waitFor();
+                await page.press(".ia-close", "Enter");
+                await page.locator(".ia-toggle:focus").waitFor();
+                assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+                await toggle.press("Space");
+                await page.locator(".ia-input:focus").waitFor();
+            }
             assert.equal(await page.locator(".ia-speak").count(), Number(voice));
             assert.equal(await page.locator(".ia-dictate").count(), Number(capture));
             assert.deepEqual(frames, []);

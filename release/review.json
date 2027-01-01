@@ -8,7 +8,7 @@
     "0o644"
   ],
   ".github/workflows/verify.yml": [
-    "744504b961302c033982a059e219f5ab52a28883bff28db2167d8f26c414cfed",
+    "89ed609ac7db99dca08000937c0aae73673c5e93033c0acf8c6623bfce5fa0dd",
     "0o644"
   ],
   ".gitignore": [
@@ -16,7 +16,7 @@
     "0o644"
   ],
   "CHANGELOG.md": [
-    "7995505c2f8a899ca4634191d8691f75f6a1212384d369606f8e8569ea10370a",
+    "5a546600f0326fed664399669c8460ade3523b51fd186ca73b2a64fa2d0bad60",
     "0o644"
   ],
   "CONTRIBUTING.md": [
@@ -24,15 +24,15 @@
     "0o644"
   ],
   "Directory.Build.props": [
-    "c9797ecaf7b89781cb18570929f891d58db8d16540dc30a29948276b98b52bec",
+    "85bf3f372392d77837e73ec96fd17a0fc783a8a7ddeaeff29c3602a67bacb83a",
     "0o644"
   ],
   "Directory.Build.targets": [
-    "1a8d9176b6fddde1bc16db7f8cea3b278d8e5f810315b0c6e1ce04b8febf5a46",
+    "f1dbe160cb60e763d4af4dc137b37ee5d2ddf643178e3e0722ba699e119a2783",
     "0o644"
   ],
   "Directory.Packages.props": [
-    "a0bc582eb45186a483979b84de321b5b7d56dee27298f1bd7fbeb03a0bc1eea1",
+    "bbf0dd4e86f73d4e52a0810f56b463577ff3e1fa36baeb021edc19d20dbc9c77",
     "0o644"
   ],
   "GOVERNANCE.md": [
@@ -40,7 +40,7 @@
     "0o644"
   ],
   "InteractiveAssistance.slnx": [
-    "4a49ec9de6852d2a82be65f09aeeee94a63d2645b3df68ae7b3b9bc63e9f5492",
+    "b8c9c9d802cb4a4ea7cbd611c65e60e063336517f46b9941f07cf7d02ea57afa",
     "0o644"
   ],
   "LICENSE.txt": [
@@ -60,19 +60,19 @@
     "0o644"
   ],
   "NuGet.config": [
-    "e7cf3219f4087651f0850472e33e83e8aaf5ddaf80925c78b3c53d8bc2d3247b",
+    "711d74707084a8d4b1f60c10fc19e6583a30351b9fc4cbafb29e7e5d140085d5",
     "0o644"
   ],
   "Packages.slnf": [
-    "c397bcf5646e8252d00f4e2b355abde2f016e0fdc4a01cc0f76f89691ebe5b55",
+    "f41bbff7eb38d9734d31f7a46ccfae6f8ebf9f30ffb0af037d2e3a55c308508d",
     "0o644"
   ],
   "README.es.md": [
-    "5575735c6a6885c7a8a66914adeba0011ddcc7f60e2868fa60c4b6e2b51ac67b",
+    "f0c34553fda92baeb9fbbf2ee601b24a97057e2faebfd29fe2d894a301f0cd0d",
     "0o644"
   ],
   "README.md": [
-    "3d03648d3c076c657f59212274b4e94035f5298eb5f2cc215838c4eda4eab36f",
+    "9c984f7b2cc91bf6b86c3cec9a1b9288c2631b91b62d0780dff9c28440f0350e",
     "0o644"
   ],
   "SECURITY.md": [
@@ -80,7 +80,11 @@
     "0o644"
   ],
   "THIRD_PARTY.md": [
-    "c7af0aef0ef9e37d1c914686c4747b5bbb3b1fcc0c27b90f6faa15170b039ccf",
+    "9c902a7b8ed3fddd971d0bb19e33e9ab770507e3fe2c8656ac4432f5a178b71b",
+    "0o644"
+  ],
+  "docs/compatibility.md": [
+    "15ed4a58b4cbc68c7a3f3c84c925d31c9516cc0cce7c2e7bda9af56d276a02e5",
     "0o644"
   ],
   "docs/guide.es.md": [
@@ -92,11 +96,19 @@
     "0o644"
   ],
   "docs/nuget/README.md": [
-    "3241278dc3b8942e739c1693227ec88f0dc782c1c2f9a3e1a6921090a26b4d50",
+    "f5a153715e1ad40897c45f21d0c409d3e063da717393f64a94ea0d290ac2414c",
     "0o644"
   ],
   "docs/security/model.md": [
     "22c65003e294ba8c7a800f4d8881d9dcb71e645c5634e2bbe6c68fd3a190b01c",
+    "0o644"
+  ],
+  "docs/tinyasr.md": [
+    "fa519557f37c696bda3caa40dbb250eb698ace68d7a5ef4de077cc683c30193c",
+    "0o644"
+  ],
+  "docs/upgrade.md": [
+    "2a09c98d1cfa5e083cc0f0a8385691f0ba042033aadf7e965dfd796507f403cc",
     "0o644"
   ],
   "evaluation/AssistanceEval/AssistanceEval.csproj": [
@@ -320,11 +332,15 @@
     "0o644"
   ],
   "global.json": [
-    "a02078411a5fc74341b40a126ff4f0c6ac41732726864b5a87c883c5c7588d3f",
+    "1d53bc63a02c3ba55214fdc13fe3d242dfd4f3dcde909e655fd754798f42f48e",
+    "0o644"
+  ],
+  "interop/JS_INTEROP_INVENTORY.md": [
+    "087358e7f367701e683578a6faf9ae6be7187fa7af83db112cd78894c5658852",
     "0o644"
   ],
   "interop/browser-bridge/dictation.mjs": [
-    "12c117bbc48c46e4d3f74fdfc73e23aaefd194f27972e15231d5d904a88d9c03",
+    "e02758119c1c1e19fa6335b2d3bb4e4bf5f53f8e2e744b54f23c9ce65886d60a",
     "0o644"
   ],
   "interop/browser-bridge/narration.mjs": [
@@ -340,7 +356,7 @@
     "0o644"
   ],
   "release/README.md": [
-    "db9051207cdb12db53e5c7714e4123782f64cc165dacdfc511abb5d228ac1248",
+    "f0732ace438de58d0e5148527f56905c71c1bd27d0ee043e46ff9ef33ef8ba7d",
     "0o644"
   ],
   "release/check.py": [
@@ -372,7 +388,7 @@
     "0o644"
   ],
   "samples/fictional-saas/Client/FictionalSaas.Client.csproj": [
-    "b22542072474cb9672caa8cb82af455cb130a5f0a424dd93dd4f51619a5b55ad",
+    "a6ce1199bc9cc25cdcf6d7d5a4ceebac0ebad7264d24ea7a8e0129e88da19996",
     "0o644"
   ],
   "samples/fictional-saas/Client/GuideConsent.cs": [
@@ -448,7 +464,7 @@
     "0o644"
   ],
   "samples/guided/Guided.csproj": [
-    "4c5b7b2281e55165a3342078ddf5f21d8df635f13912e4421f3b293c9f31195a",
+    "ab3a518c4a51709690811829ad3cf8ebfa3accff6664bd6c3ed074304848bd76",
     "0o644"
   ],
   "samples/guided/Texts.en-US.resx": [
@@ -500,7 +516,7 @@
     "0o644"
   ],
   "samples/minimal/Minimal.csproj": [
-    "caccba7214c2cd56de7d2935e13c4de6660a9a62cc7c00098d942f3f9e08c63e",
+    "5a4bd34524c4e999361148017b92cedeef6671774d73e3fa7ed422afd68567ee",
     "0o644"
   ],
   "samples/minimal/Program.cs": [
@@ -516,11 +532,11 @@
     "0o644"
   ],
   "src/Dnet.NetWasm.Assistance/Components/DnetAssistanceOutlet.cs": [
-    "045b43bdee6ce17860bb1807790f6996f52592fddf0f45bd1a8a3b2d186deeaa",
+    "f61553c379ac6e957d06c5639f84ed23eb3e2526d4aaa9e7769b7272afdad2c6",
     "0o644"
   ],
   "src/Dnet.NetWasm.Assistance/Components/DnetAssistanceOutlet.nwui": [
-    "0cda0d1fde381530185b0511dacba35b1f31d85c9683315267f44ea1a1a53e59",
+    "65ece1c761b5c57998bac29e8d24c706f7e34ee743569a18d6a0a7baa155f171",
     "0o644"
   ],
   "src/Dnet.NetWasm.Assistance/Dnet.NetWasm.Assistance.csproj": [
@@ -548,7 +564,7 @@
     "0o644"
   ],
   "src/Dnet.NetWasm.Assistance/assets/assistance.css": [
-    "d9c4367499a49110f7a78dffdbdac426df042beed573b66452b2bc104cf98f6e",
+    "8b84c0bfea912e0be73c735bee10ff8ae0c69b4ff061cec6ba8347137bfde6d3",
     "0o644"
   ],
   "src/InteractiveAssistance.Agent.Abstractions/Agent.cs": [
@@ -696,23 +712,35 @@
     "0o644"
   ],
   "src/InteractiveAssistance.Dictation.NetWasm/BrowserDictation.cs": [
-    "b8aa8d4325c5e193a0cd41ba318c63cfeb88afd93e98a95673b63c1ffd9d9dfd",
+    "e37f7f92934746a4c660d886cdbb60f33a521c194545cf872492f788d039d99b",
     "0o644"
   ],
   "src/InteractiveAssistance.Dictation.NetWasm/DictationPanel.cs": [
-    "119ccd44d3c875a2ef8767991994998b4f05a1ae3827f5187b135e40609d2ac8",
+    "bd41239fa35a926fae7397bb09b7ad2ba48e1bd7e77e77ede997809a4140861f",
     "0o644"
   ],
   "src/InteractiveAssistance.Dictation.NetWasm/DictationPanel.nwui": [
-    "f6015e43781377f6eb199b59257e4a73c6bb66fede2511ccb4c910bd7b78c0dc",
+    "0ffa8adab6c09dc4e2705dc267958a3c846748f832b8651ac3d153ecd62b187d",
     "0o644"
   ],
   "src/InteractiveAssistance.Dictation.NetWasm/InteractiveAssistance.Dictation.NetWasm.csproj": [
     "c586241866ffb23ad501391421e61fefbaa4190c525d6d29872bb01d0b2090ae",
     "0o644"
   ],
+  "src/InteractiveAssistance.Dictation.TinyASR/InteractiveAssistance.Dictation.TinyASR.csproj": [
+    "d37be6103cf3dd87a12d62ad991b56d25f5355fd896ab5dd83b5729973af40b6",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation.TinyASR/tinyasr-worker.mjs": [
+    "133b0db765cf74d227e9a0bc3186e08cc847cb412e762c7fd2bfd5ab83fa7a7d",
+    "0o644"
+  ],
+  "src/InteractiveAssistance.Dictation.TinyASR/tinyasr.mjs": [
+    "81236ebf91775e9007fffccce9151fda0baf21afb34c1df8d17a15382e4d5c3d",
+    "0o644"
+  ],
   "src/InteractiveAssistance.Dictation/Contracts.cs": [
-    "814d1b926f9d0ec0f200f57f8a92142a15bbbb9cb15eabe5470d11ddc81ca228",
+    "01e1ac83a123b7b21be9a5678e685f01b18371271abba3be404e9bac665b8cb8",
     "0o644"
   ],
   "src/InteractiveAssistance.Dictation/DictationAttempt.cs": [
@@ -920,7 +948,7 @@
     "0o644"
   ],
   "src/InteractiveAssistance.Widget/InteractiveAssistance.Widget.csproj": [
-    "dbed0b259a4fdf7b0ee964ac1fd4a28747fff201ce377502726a1724aed335d8",
+    "5f67b08059350d54403629cf1e3704aa15d8afd51d6f8910bc8da3949399b959",
     "0o644"
   ],
   "src/InteractiveAssistance.Widget/Program.cs": [
@@ -1159,6 +1187,14 @@
     "09a636fe394f182857a5327a67d0d2e9f376014caaebcab7c2458e99a9e5e97a",
     "0o644"
   ],
+  "tests/check-compatibility.py": [
+    "aaba7b79a9e729bf6ae9bcd361493c79fa8d21b3da0113923351665bb8e31b35",
+    "0o644"
+  ],
+  "tests/dictation-silence.cjs": [
+    "3e32578867df7d6c59d4ec8cd238f82237c05775f78c8b3d440dd5912533b602",
+    "0o644"
+  ],
   "tests/prod5-reference.cjs": [
     "819205de4964ecc67404288540c3e86cefc90a2853f8982d47f65cfbb6804d86",
     "0o644"
@@ -1183,8 +1219,12 @@
     "b86694c5b393c70683b171cac92fe782e69f5859a438888bb2c4387ab32596c9",
     "0o755"
   ],
+  "tests/run-media-widget.sh": [
+    "1273185c8d5bb8c597de93fe669fa5622dc76393c098a8c30df7c0e623f48afe",
+    "0o755"
+  ],
   "tests/run-package-consumer.sh": [
-    "940d92a614bf1a983d9dc0ffefcd45ad275da81976cc58d80146c4c04c4b7730",
+    "40d07cc095cd73623536567e8ab9ac51fd32b98b933d3b47b61bb2b3a025a3fa",
     "0o755"
   ],
   "tests/run-sematrail-browser.sh": [
@@ -1203,20 +1243,28 @@
     "6b7c6a79d067fd315ca6e07999107b47c98f370cb2a1a155eb6ab07c734b7c28",
     "0o644"
   ],
+  "tests/stt3-widget.cjs": [
+    "04d4e54ffc4f3a60d791ad848759dc7ea402058b34a42ea372363e60419a6935",
+    "0o644"
+  ],
   "tests/stt5-capture.cjs": [
     "521762c0e1985e2ba6d5ea1359ff43ee1d3142cda1b6c55b3f98da347110b5a2",
     "0o644"
   ],
   "tests/stt5-minimal.cjs": [
-    "d2c37a298eba1ae8d1e2d850c428536aa9af2d5939d6a0f5f8b52327300ae741",
+    "928d63404c573957b1faccc24521a2562a7ef408e546ed53f4c30c70cc809897",
+    "0o644"
+  ],
+  "tests/tinyasr-widget.cjs": [
+    "9ecbaad6f8f2c29b509b846bf6cdaf6f7be0b77e1bed4af2b4d19b3db9963c66",
     "0o644"
   ],
   "tools/bootstrap.sh": [
-    "ea48633ea2e68a3619aa1839cb208c5e13f7c74f50b06540035b6bd525a0b1d6",
+    "0c1778309df975cb6795fca045003e26c41bbf378e693994aa7c1834e9434ada",
     "0o755"
   ],
   "tools/build-widget.sh": [
-    "3ae7a286e7d352d09841a7c5b810cde0f90d45dcf9ae38e109881314cd4be5f9",
+    "26ad5433150b70558897b9b2c1da4b011913922d7f4afbb2f776b83254c200f7",
     "0o755"
   ],
   "tools/local-host/LocalHost.csproj": [
@@ -1232,7 +1280,7 @@
     "0o755"
   ],
   "tools/pack-sdk.sh": [
-    "835be82371b895ae415a7f3fa7bc8e9b752c8fd2e666c2f218dc7d3853138a53",
+    "a4d84a4243552a67a5e3c112da98fa17bedba89d7f437422d1e5f082451fc443",
     "0o755"
   ],
   "tools/prepare-sematrail.sh": [
@@ -1240,7 +1288,7 @@
     "0o755"
   ],
   "tools/run-sample.sh": [
-    "6427653dd4c908db3d58a1ec3c59cfd15c6e9b7e2143dfe770cb7484b087d5b4",
+    "d65e45f4311c693daa4d86f5b472579fa214ed2dcbfc2a025ac7338cd4604277",
     "0o755"
   ]
 }

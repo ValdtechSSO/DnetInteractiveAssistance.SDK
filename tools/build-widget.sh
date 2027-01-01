@@ -9,4 +9,5 @@ trap 'rm -rf "$work"' EXIT
 dotnet publish src/InteractiveAssistance.Widget -c Release -v quiet -nologo -m:1 \
     -p:Narration="${IA_NARRATION:-false}" \
     -p:Dictation="${IA_DICTATION:-false}" \
+    -p:TinyASR="${IA_TINYASR:-false}" \
     --artifacts-path "$work" -o "${IA_WIDGET_DIR:-artifacts/widget}"

@@ -13,6 +13,7 @@
       "src/InteractiveAssistance.Core/InteractiveAssistance.Core.csproj",
       "src/InteractiveAssistance.Dictation/InteractiveAssistance.Dictation.csproj",
       "src/InteractiveAssistance.Dictation.NetWasm/InteractiveAssistance.Dictation.NetWasm.csproj",
+      "src/InteractiveAssistance.Dictation.TinyASR/InteractiveAssistance.Dictation.TinyASR.csproj",
       "src/InteractiveAssistance.Transcription/InteractiveAssistance.Transcription.csproj",
       "src/InteractiveAssistance.Transcription.AspNetCore/InteractiveAssistance.Transcription.AspNetCore.csproj",
       "src/InteractiveAssistance.Host/InteractiveAssistance.Host.csproj",

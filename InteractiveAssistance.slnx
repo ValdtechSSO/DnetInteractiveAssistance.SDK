@@ -3,6 +3,7 @@
     <Project Path="src/InteractiveAssistance.Core/InteractiveAssistance.Core.csproj" />
     <Project Path="src/InteractiveAssistance.Dictation/InteractiveAssistance.Dictation.csproj" />
     <Project Path="src/InteractiveAssistance.Dictation.NetWasm/InteractiveAssistance.Dictation.NetWasm.csproj" />
+    <Project Path="src/InteractiveAssistance.Dictation.TinyASR/InteractiveAssistance.Dictation.TinyASR.csproj" />
     <Project Path="src/InteractiveAssistance.Transcription/InteractiveAssistance.Transcription.csproj" />
     <Project Path="src/InteractiveAssistance.Transcription.AspNetCore/InteractiveAssistance.Transcription.AspNetCore.csproj" />
     <Project Path="src/InteractiveAssistance.Transport/InteractiveAssistance.Transport.csproj" />

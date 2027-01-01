@@ -10,13 +10,13 @@ namespace InteractiveAssistance.Browser.NetWasm;
 public sealed class BrowserDictation : IDictationPanel
 {
     private DictationPanel? panel;
-    private BrowserDictation(string app, string build) =>
-        Content = new Slot(() => (panel = new DictationPanel { App = app, BuildId = build }).Render());
+    private BrowserDictation(string app, string build, bool local) =>
+        Content = new Slot(() => (panel = new DictationPanel { App = app, BuildId = build, Local = local }).Render());
 
     /// <summary>No pide permiso, crea sesión ni abre dispositivos.</summary>
     public static BrowserDictation? TryCreate(string appId, string appVersion)
     {
-        try { return Capture.Available(appId, appVersion) ? new(appId, appVersion) : null; }
+        try { return Capture.Available(appId, appVersion) ? new(appId, appVersion, Capture.Local) : null; }
         catch (JSException) { return null; }
     }
 
@@ -38,10 +38,11 @@ internal sealed class Capture : IDictationService, IDictationPermission, IMicrop
     public ImmutableArray<DictationFormat> Formats { get; private set; }
     public DateTimeOffset Expires { get; private set; }
     public static bool Available(string app, string build) => Js.Available(app, build);
+    public static bool Local => Js.IsLocal();
 
-    public Capture(string app, string build)
+    public Capture(string app, string build, bool local)
     {
-        handle = Js.Create(app, build);
+        handle = Js.Create(app, build, local);
         _ = ObserveAsync();
     }
 
@@ -120,7 +121,8 @@ internal sealed class Capture : IDictationService, IDictationPermission, IMicrop
     {
         private const string Module = "interactiveassistance.dictation";
         [JSImport("available", Module)] public static extern bool Available(string app, string build);
-        [JSImport("create", Module)] public static extern JSObject Create(string app, string build);
+        [JSImport("isLocal", Module)] public static extern bool IsLocal();
+        [JSImport("create", Module)] public static extern JSObject Create(string app, string build, bool local);
         [JSImport("invalidated", Module)] public static extern Task<string> Invalidated(JSObject d);
         [JSImport("authorize", Module)] public static extern Task<string> Authorize(JSObject d, string id, string locale);
         [JSImport("reserve", Module)] public static extern bool Reserve(JSObject d);

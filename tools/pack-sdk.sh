@@ -3,11 +3,21 @@
 # La versión incluye la huella del código, así que nunca se reutiliza una versión con otro contenido. La escribe en artifacts/sdk-version.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[[ -f Directory.Local.props ]] || { echo "Falta empaquetar Dnet: tools/pack-dnet.sh ../DnetNetWasmUI" >&2; exit 1; }
+[[ -f Directory.Local.props ]] || { echo "Falta empaquetar Dnet: tools/bootstrap.sh full /ruta/de/dependencias" >&2; exit 1; }
 feed="$PWD/artifacts/local-nuget"; mkdir -p "$feed"
-revision="$(git rev-parse --verify HEAD)"
-hash="$({ git ls-files -co --exclude-standard -- src functional-map/src interop docs/nuget Directory.Build.props Directory.Build.targets Directory.Packages.props Packages.slnf global.json; echo Directory.Local.props; } \
-    | sort | while read -r f; do [[ ! -f "$f" ]] || shasum -a 256 "$f"; done | { cat; printf '%s\n' "$revision"; } | shasum -a 256 | cut -c1-10)"
+inputs=(src functional-map/src interop docs/nuget Directory.Build.props Directory.Build.targets Directory.Packages.props Packages.slnf global.json)
+revision=archive
+if [[ -e .git ]]; then revision="$(git rev-parse --verify HEAD)"; fi
+package_sources() {
+    if [[ -e .git ]]; then
+        git ls-files -co --exclude-standard -- "${inputs[@]}"
+    else
+        find "${inputs[@]}" -type d \( -name bin -o -name obj \) -prune -o -type f -print
+    fi
+    echo Directory.Local.props
+}
+hash="$(package_sources \
+    | LC_ALL=C sort | while read -r f; do [[ ! -f "$f" ]] || shasum -a 256 "$f"; done | { cat; printf '%s\n' "$revision"; } | shasum -a 256 | cut -c1-10)"
 version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props).local.h$hash"
 if [[ ! -f "$feed/InteractiveAssistance.FunctionalMap.Tool.$version.nupkg" ]]; then
     log="$(mktemp)"; staging="$(mktemp -d)"; trap 'rm -rf "$log" "$staging"' EXIT

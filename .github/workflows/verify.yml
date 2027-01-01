@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
       - name: Verify inventory, local links and source archive
         run: |
+          python3 tests/check-compatibility.py
           python3 release/check.py --archive
           cd artifacts/source
           sha256sum --check SHA256SUMS

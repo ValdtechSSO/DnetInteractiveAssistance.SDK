@@ -1,7 +1,8 @@
 /* Capa de asistencia. La aplicación pone su marca con .ia-root { --ia-accent: … }: de ese color salen los demás. La letra es la suya. */
 .ia-root { --ia-accent: #4f46e5; --ia-fill: var(--ia-accent); --ia-fill-deep: color-mix(in srgb, var(--ia-fill) 55%, #0b0b45); --ia-on-fill: #fff; --ia-surface: #fff; --ia-canvas: #f3f4f9; --ia-text: #1c1b22; --ia-muted: #5f5d6b; --ia-border: #d8d9e6;
-  --ia-gradient: linear-gradient(120deg, var(--ia-fill), var(--ia-fill-deep)); --ia-edge: rgb(15 15 50 / 8%); --ia-shadow: 0 1px 2px rgb(15 15 50 / 10%); font-size: 14px; line-height: 1.5; font-family: var(--ia-font, inherit); }
-@media (prefers-color-scheme: dark) { .ia-root { --ia-accent: #a5a0ff; --ia-fill: color-mix(in srgb, var(--ia-accent) 55%, #000); --ia-edge: rgb(255 255 255 / 16%); --ia-surface: #24232b; --ia-canvas: #1a1920; --ia-text: #f1f0f5; --ia-muted: #b5b2c2; --ia-border: #45434f; } }
+  --ia-gradient: linear-gradient(120deg, var(--ia-fill), var(--ia-fill-deep)); --ia-edge: rgb(15 15 50 / 8%); --ia-shadow: 0 1px 2px rgb(15 15 50 / 10%);
+  --ia-gutter: 16px; --ia-control: 44px; --ia-danger: #c62840; font-size: 14px; line-height: 1.5; font-family: var(--ia-font, inherit); }
+@media (prefers-color-scheme: dark) { .ia-root { --ia-accent: #a5a0ff; --ia-fill: color-mix(in srgb, var(--ia-accent) 55%, #000); --ia-edge: rgb(255 255 255 / 16%); --ia-surface: #24232b; --ia-canvas: #1a1920; --ia-text: #f1f0f5; --ia-muted: #b5b2c2; --ia-border: #45434f; --ia-danger: #ff8a98; } }
 /* El color claro de la marca, oscurecido para llevar texto blanco sin perder el tono. */
 @media (prefers-color-scheme: dark) { @supports (color: oklch(from red l c h)) { .ia-root { --ia-fill: oklch(from var(--ia-accent) 0.5 c h); } } }
 /* Señalan sin recibir el puntero: el usuario siempre pulsa el control real. */
@@ -29,75 +30,118 @@
 /* Compacto: el control señalado no deja sitio para la conversación entera. */
 .ia-panel.ia-compact { max-height: 150px; bottom: 10px; }
 .ia-panel.ia-compact.ia-panel-top { bottom: auto; top: 10px; }
-.ia-compact .ia-header, .ia-compact .ia-ask, .ia-compact .ia-note, .ia-compact .ia-log p:not(:last-child) { display: none; }
-.ia-compact .ia-log { min-height: 0; padding: 6px 8px; flex-direction: column; }
-/* Los cuatro botones caben en una línea; en dos taparían la explicación. */
-.ia-compact .ia-controls { gap: 5px; padding: 4px 8px 6px; }
-.ia-panel.ia-compact .ia-controls button { padding: 5px 9px; }
+.ia-compact .ia-ask, .ia-compact .ia-note, .ia-compact .ia-log p:not(:last-child) { display: none; }
+.ia-compact .ia-log { min-height: 0; padding: 8px 12px; flex-direction: column; }
+/* De la cabecera solo queda la voz, en la esquina del mensaje: una fila propia taparía la explicación. */
+.ia-panel.ia-compact .ia-header { display: contents; }
+.ia-compact .ia-header > :not(.ia-voice), .ia-panel.ia-compact .ia-sound-controls :is(.ia-speed, .ia-volume) { display: none; }
+.ia-compact :is(.ia-voice, .ia-sound-controls) { position: absolute; z-index: 1; top: 8px; right: 8px; padding: 0; }
+.ia-compact .ia-sound-controls { right: 48px; }
+.ia-panel.ia-compact :is(.ia-speak, .ia-repeat) { background: var(--ia-surface); color: var(--ia-accent); border-color: var(--ia-border); }
+.ia-compact:has(.ia-voice) .ia-log { padding-right: 48px; }
+.ia-compact:has(.ia-sound-controls) .ia-log { padding-right: 88px; }
+.ia-compact .ia-log p { max-width: 100%; }
+.ia-panel.ia-compact .ia-controls { gap: 8px; padding: 6px 12px 8px; }
+.ia-compact { --ia-control: 36px; }
+
 .ia-header, .ia-ask, .ia-controls { display: flex; gap: 8px; align-items: center; flex: none; }
-.ia-header { gap: 4px; padding: 14px 12px 14px 16px; background: var(--ia-gradient); color: var(--ia-on-fill); }
+/* Alto fijo: el estado ocupa una o dos líneas y el resto no debe moverse. */
+.ia-header { gap: 4px; box-sizing: border-box; min-height: 68px; padding: 8px var(--ia-gutter); background: var(--ia-gradient); color: var(--ia-on-fill); }
 /* Se arrastra desde aquí. touch-action evita que el navegador se quede el gesto para desplazar la página. */
-.ia-grip { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ia-grip { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .ia-grip:active { cursor: grabbing; }
 .ia-heading { flex: 1; min-width: 0; line-height: 1.3; }
 .ia-heading strong { display: block; font-size: 16px; }
-.ia-status { margin: 1px 0 0; font-size: 12px; }
+.ia-status { margin: 1px 0 0; font-size: 12px; line-height: 1.25; }
 .ia-icon { display: block; flex: none; width: 20px; height: 20px; fill: currentColor; }
-.ia-badge { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%; background: rgb(255 255 255 / 14%); }
+.ia-badge { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 36px; height: 36px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%; background: rgb(255 255 255 / 14%); }
 /* Invertido, el scroll empieza al final y sigue a cada mensaje nuevo; ia-lines conserva el orden. */
-.ia-log { flex: 0 1 auto; min-height: 3em; padding: 14px; overflow-y: auto; display: flex; flex-direction: column-reverse; background: var(--ia-canvas); }
-.ia-lines { display: flex; flex-direction: column; gap: 10px; }
-.ia-log p { max-width: 86%; margin: 0; padding: 9px 13px; box-sizing: border-box; border: 1px solid transparent; border-radius: 16px; overflow-wrap: anywhere; box-shadow: var(--ia-shadow); }
+.ia-log { flex: 0 1 auto; min-height: 3em; padding: var(--ia-gutter); overflow-y: auto; display: flex; flex-direction: column-reverse; background: var(--ia-canvas); }
+.ia-lines { display: flex; flex-direction: column; gap: 12px; }
+.ia-log p { max-width: 86%; margin: 0; padding: 10px 14px; box-sizing: border-box; border: 1px solid transparent; border-radius: 16px; overflow-wrap: anywhere; box-shadow: var(--ia-shadow); }
 .ia-log .ia-agent { align-self: flex-start; background: var(--ia-surface); border-bottom-left-radius: 5px; }
 .ia-log .ia-user { align-self: flex-end; background: var(--ia-gradient) border-box; color: var(--ia-on-fill); border-bottom-right-radius: 5px; }
-.ia-ask { padding: 12px 12px 0; }
-.ia-input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; box-sizing: border-box; border: 1px solid var(--ia-border); border-radius: 13px; background: transparent; color: inherit; font: inherit; }
-.ia-input::placeholder { color: var(--ia-muted); opacity: 1; }
-.ia-panel button { padding: 6px 13px; border: 1px solid var(--ia-border); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
-.ia-panel button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
-.ia-panel .ia-header button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-color: transparent; font-size: 17px; line-height: 1; }
-.ia-panel .ia-header .ia-close { background: rgb(255 255 255 / 18%); }
+/* Botones: redondos y con icono. El nombre va en title y para el lector de pantalla. */
+.ia-panel button { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--ia-border); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; line-height: 1; cursor: pointer; transition: background-color 120ms, transform 120ms; }
+.ia-panel button:hover { background-color: color-mix(in srgb, currentColor 10%, transparent); }
+.ia-panel button:active { transform: scale(.94); }
+.ia-panel .ia-header button { width: 32px; height: 32px; border-color: transparent; }
+.ia-header .ia-icon { width: 18px; height: 18px; }
+.ia-header .ia-badge .ia-icon { width: 20px; height: 20px; }
+.ia-panel .ia-header :is(.ia-close, .ia-speak) { background: rgb(255 255 255 / 18%); }
 .ia-panel .ia-header button:hover { background: rgb(255 255 255 / 28%); }
+.ia-panel .ia-header .ia-speak[aria-pressed=true] { background: #fff; color: var(--ia-fill); }
 .ia-panel .ia-header .ia-move { cursor: inherit; }
-.ia-panel .ia-send { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-color: transparent; border-radius: 13px; background: var(--ia-gradient) border-box; color: var(--ia-on-fill); }
+/* Ajustes de la voz: solo con la voz activada. */
+.ia-sound-controls { display: flex; flex: none; align-items: center; gap: 8px; padding: 8px var(--ia-gutter); }
+.ia-panel .ia-sound-controls button { height: 32px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ia-panel .ia-repeat { width: 32px; margin-right: auto; color: var(--ia-accent); }
+.ia-panel .ia-sound-controls :is(.ia-volume, .ia-speed) { display: flex; gap: 6px; width: auto; padding: 0 12px 0 10px; }
+.ia-sound-controls .ia-icon { width: 16px; height: 16px; }
+/* La pregunta. A la derecha hay un solo botón: micrófono con el campo vacío, enviar en cuanto hay texto. */
+.ia-ask { flex-wrap: wrap; padding: 12px var(--ia-gutter) 0; }
+.ia-input { flex: 1; min-width: 0; height: var(--ia-control); padding: 0 16px; box-sizing: border-box; border: 1px solid var(--ia-border); border-radius: 999px; background: transparent; color: inherit; font: inherit; }
+.ia-input::placeholder { color: var(--ia-muted); opacity: 1; }
+.ia-panel :is(.ia-input, .ia-draft):focus-visible { outline: none; border-color: var(--ia-accent); box-shadow: 0 0 0 1px var(--ia-accent); }
+.ia-panel .ia-ask button { width: var(--ia-control); height: var(--ia-control); }
+.ia-panel :is(.ia-send, .ia-dictate, .ia-finish, .ia-confirm) { border-color: transparent; background: var(--ia-gradient) border-box; color: var(--ia-on-fill); animation: ia-appear 140ms ease-out; }
+.ia-panel :is(.ia-send, .ia-dictate, .ia-finish, .ia-confirm):hover { background: var(--ia-gradient) border-box; filter: brightness(1.12); }
+@keyframes ia-appear { from { transform: scale(.7); opacity: .4; } }
 /* Sin texto no hay nada que enviar. */
-.ia-panel .ia-input:placeholder-shown + .ia-send { background: var(--ia-canvas); color: var(--ia-muted); }
-.ia-controls { flex-wrap: wrap; padding: 10px 12px 0; }
-.ia-voice { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 6px 12px 0; }
-.ia-sound-controls { display: contents; }
-.ia-panel .ia-voice button { min-height: 28px; padding: 4px 8px; font-size: 12px; }
-.ia-voice .ia-speak[aria-pressed=true] { background: var(--ia-gradient); color: var(--ia-on-fill); }
-.ia-compact .ia-voice { padding: 3px 8px 0; }
-.ia-compact .ia-voice :is(.ia-speed, .ia-volume) { display: none; }
+.ia-panel .ia-input:placeholder-shown ~ .ia-send, .ia-panel .ia-confirm[aria-disabled=true] { background: var(--ia-canvas); color: var(--ia-muted); }
+.ia-panel .ia-confirm[aria-disabled=true] { cursor: default; filter: none; }
+.ia-input:placeholder-shown ~ .ia-dictation ~ .ia-send, .ia-input:not(:placeholder-shown) ~ .ia-dictation .ia-dictate { display: none; }
+.ia-validation { flex: none; padding: 10px var(--ia-gutter) 0; color: var(--ia-danger); font-size: 12px; }
+/* Dictado. En reposo aporta solo el micrófono; al grabar y al revisar ocupa el sitio del campo. */
+.ia-dictation { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.ia-dictation-idle { display: contents; }
+.ia-ask:has(.ia-discard) > :is(.ia-input, .ia-send) { display: none; }
+.ia-dictation-status { color: var(--ia-muted); font-size: 12px; line-height: 1.35; }
+.ia-dictation-idle:not(.ia-dictation-error) .ia-dictation-bar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ia-dictation-error .ia-dictation-bar { order: -1; flex: 1 0 100%; box-sizing: border-box; padding: 0 4px; }
+.ia-dictation-error .ia-dictation-status { color: var(--ia-danger); }
+.ia-dictation-active .ia-dictation-bar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: var(--ia-control); padding: 4px 16px; border-radius: 999px; background: var(--ia-canvas); }
+.ia-dictation-active .ia-dictation-status { flex: 1; min-width: 0; color: inherit; }
+.ia-dictation-active .ia-dictation-bar::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ia-danger); animation: ia-pulse 1.2s ease-in-out infinite; }
+.ia-dictation-busy .ia-dictation-bar::before { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--ia-border); border-top-color: var(--ia-accent); background: none; animation: ia-spin 800ms linear infinite; }
+@keyframes ia-pulse { 50% { opacity: .35; transform: scale(.8); } }
+@keyframes ia-spin { to { transform: rotate(1turn); } }
+.ia-timer { flex: none; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ia-dictation-privacy { flex: 1 0 100%; margin: 0; color: var(--ia-muted); font-size: 11px; line-height: 1.4; text-align: center; }
+.ia-dictation-review .ia-dictation-bar { flex: 1 0 100%; box-sizing: border-box; padding: 0 4px; }
+.ia-draft { display: block; flex: 1 0 100%; min-width: 0; box-sizing: border-box; resize: none; field-sizing: content; min-height: 72px; max-height: 140px; margin: 0; padding: 10px 16px; border: 1px solid var(--ia-border); border-radius: 16px; background: transparent; color: inherit; font: inherit; }
+.ia-dictation .ia-validation { flex: 1 0 100%; box-sizing: border-box; padding: 0 4px; }
+/* Una sola fila bajo el borrador: la guía a la izquierda, borrar y enviar a la derecha. «Siguiente» no cabe ni procede hasta decidir el borrador. */
+.ia-dictation-review .ia-discard { margin-left: auto; }
+.ia-panel .ia-ask:has(.ia-draft) ~ .ia-controls { align-self: flex-start; margin-top: calc(-1 * var(--ia-control)); padding-block: 0; }
+.ia-panel .ia-ask:has(.ia-draft) ~ .ia-controls .ia-next { display: none; }
 .ia-panel:has(.ia-dictation) { overflow-y: auto; }
-.ia-panel:has(.ia-draft) .ia-log { min-height: 0; padding-block: 0; }
-.ia-panel:has(.ia-draft) .ia-note { display: none; }
-.ia-dictation { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px 0; font-size: 13px; }
-.ia-dictation-status { flex: 1 1 100px; color: var(--ia-muted); }
-.ia-panel .ia-dictation button { min-height: 32px; padding: 4px 10px; }
-.ia-panel .ia-dictate, .ia-panel .ia-finish, .ia-panel .ia-confirm { color: var(--ia-accent); border-color: currentColor; font-weight: 600; }
-.ia-panel .ia-confirm[aria-disabled=true] { color: var(--ia-muted); cursor: default; }
-.ia-dictation .ia-validation { width: 100%; padding: 0; }
-.ia-timer { font-variant-numeric: tabular-nums; font-weight: 600; }
-.ia-timer::before { content: ""; display: inline-block; margin-right: 5px; width: 9px; height: 9px; background: #d32b40; border-radius: 50%; }
-.ia-review { width: 100%; }
-.ia-draft { display: block; width: 100%; box-sizing: border-box; resize: vertical; color: inherit; background: var(--ia-canvas); padding: 6px; border: 1px solid var(--ia-border); border-radius: 8px; font: inherit; }
-.ia-compact:has(.ia-dictation) .ia-ask { display: flex; padding: 5px 8px; }
-.ia-panel.ia-compact:has(.ia-draft) .ia-dictation { order: -1; }
+.ia-panel:has(.ia-draft) .ia-log { min-height: 0; }
+/* Mientras se dicta, el aviso general cede el sitio al del audio o al borrador. Queda el margen inferior. */
+.ia-ask:has(.ia-discard) ~ .ia-note { height: 0; padding: 0 0 12px; overflow: hidden; visibility: hidden; }
+.ia-panel:has(.ia-timer) .ia-ask { position: sticky; top: 0; bottom: 0; z-index: 1; background: var(--ia-surface); }
+.ia-compact:has(.ia-dictation) .ia-ask { display: flex; padding: 6px 12px; }
+.ia-panel.ia-compact:has(.ia-draft) :is(.ia-ask, .ia-controls) { order: -1; }
+.ia-panel.ia-compact .ia-ask:has(.ia-draft) ~ .ia-controls { margin-top: calc(-6px - var(--ia-control)); padding-block: 0 6px; }
+.ia-compact:has(.ia-discard) :is(.ia-voice, .ia-sound-controls) { display: none; }
 .ia-compact:has(.ia-dictation) .ia-log { min-height: 2.5em; }
-.ia-compact .ia-dictation { padding: 4px 8px; font-size: 12px; }
-.ia-panel:has(.ia-timer) .ia-dictation { position: sticky; top: 0; bottom: 0; z-index: 1; background: var(--ia-surface); }
+.ia-compact .ia-draft { min-height: 48px; }
+.ia-controls { padding: 12px var(--ia-gutter) 0; }
+.ia-panel .ia-controls button { width: var(--ia-control); height: var(--ia-control); }
+.ia-panel .ia-goto { color: var(--ia-accent); }
+.ia-panel .ia-controls .ia-next { display: flex; gap: 4px; width: auto; margin-left: auto; padding: 0 10px 0 16px; border-color: var(--ia-accent); color: var(--ia-accent); font-weight: 600; }
 .ia-lines p { white-space: pre-line; }
-.ia-panel .ia-goto, .ia-panel .ia-next { border-color: var(--ia-accent); color: var(--ia-accent); font-weight: 600; }
-.ia-note { flex: none; margin: 0; padding: 8px 12px 10px; color: var(--ia-muted); font-size: 11px; text-align: center; }
+.ia-note { flex: none; margin: 0; padding: 8px var(--ia-gutter) 12px; color: var(--ia-muted); font-size: 11px; text-align: center; }
 .ia-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Pantalla estrecha, o zoom del navegador: el panel deja a la vista más de la mitad de la página. */
-@media (max-width: 599px) { .ia-panel { right: 10px; bottom: 66px; width: calc(100vw - 20px); --ia-max-height: 40vh; } .ia-header { padding: 8px 8px 8px 12px; } .ia-log { padding: 10px; } .ia-ask { padding: 8px 10px 0; } .ia-controls { padding: 8px 10px 0; }
-  .ia-note { height: 10px; padding: 0; visibility: hidden; } .ia-panel-top { bottom: auto; top: 10px; } .ia-toggle { right: var(--ia-toggle-right, 10px); bottom: 10px; } }
+@media (max-width: 599px) { .ia-panel { right: 10px; bottom: 66px; width: calc(100vw - 20px); --ia-max-height: 40vh; --ia-gutter: 12px; } .ia-header { min-height: 56px; padding-block: 4px; } .ia-ask, .ia-controls { padding-top: 8px; } .ia-panel:has(.ia-discard) .ia-sound-controls { display: none; }
+  .ia-note { height: 12px; padding: 0; overflow: hidden; visibility: hidden; } .ia-panel-top { bottom: auto; top: 10px; } .ia-toggle { right: var(--ia-toggle-right, 10px); bottom: 10px; } }
 @media (max-height: 400px) { .ia-panel.ia-compact { max-height: 118px; } .ia-panel:not(.ia-compact) { --ia-max-height: calc(100vh - 76px); overflow-y: auto; } .ia-panel:not(.ia-compact) .ia-log { flex: none; overflow: visible; } }
 .ia-root :focus-visible { outline: 2px solid var(--ia-accent); outline-offset: 2px; }
 .ia-root .ia-header :focus-visible { outline-color: var(--ia-on-fill); outline-offset: -2px; }
 /* El panel recorta lo que sobresale. */
 .ia-root .ia-log:focus-visible { outline-offset: -2px; }
-@media (prefers-reduced-motion: reduce) { .ia-cursor { transition: none !important; } }
+/* Safari en iOS amplía la página al enfocar un campo con letra menor de 16px. */
+@media (pointer: coarse) { .ia-input, .ia-draft { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .ia-cursor, .ia-panel button { transition: none !important; } .ia-panel button, .ia-panel .ia-dictation-bar::before { animation: none !important; } }
 @media (forced-colors: active) { .ia-highlight { border-color: Highlight; } .ia-cursor::before { background: Highlight; } }

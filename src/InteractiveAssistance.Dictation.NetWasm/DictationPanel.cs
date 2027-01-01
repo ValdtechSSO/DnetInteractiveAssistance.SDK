@@ -11,6 +11,7 @@ public sealed partial class DictationPanel
 {
     internal string App = "";
     internal string BuildId = "";
+    internal bool Local;
     private DnetAssistanceService service = null!;
     private enum Stage { Idle, Opening, Permission, Recording, Upload, Review }
     private readonly Signal<Stage> stage = new(Stage.Idle);
@@ -46,13 +47,34 @@ public sealed partial class DictationPanel
 
     private string Label(string es, string en) => service.Locale.StartsWith("es", StringComparison.OrdinalIgnoreCase) ? es : en;
 
+    private string StageClass() => "ia-dictation " + stage.Value switch
+    {
+        Stage.Idle when error.Value.Length > 0 => "ia-dictation-idle ia-dictation-error",
+        Stage.Idle => "ia-dictation-idle",
+        Stage.Review => "ia-dictation-review",
+        Stage.Recording => "ia-dictation-active",
+        _ => "ia-dictation-active ia-dictation-busy",
+    };
+
+    // Adónde va el audio. En reposo describe el micrófono; RecordingNote lo dice a la vista antes de que salga nada.
+    private string Privacy() => Local
+        ? Label("El audio se procesa en este dispositivo. Solo se envía el texto que confirmes.", "Audio stays on this device. Only the text you confirm is sent.")
+        : Label("Al terminar, el audio se enviará al servicio de transcripción.", "When you finish, audio goes to the transcription service.");
+
+    private string RecordingNote() => Local
+        ? Label("Se para solo al dejar de hablar. El audio se procesa en este dispositivo.", "Stops when you stop talking. Audio stays on this device.")
+        : Label("Se para solo al dejar de hablar y el audio se envía al servicio de transcripción.", "Stops when you stop talking, then audio goes to the transcription service.");
+
     private string Status() => stage.Value switch
     {
+        Stage.Opening when Local => Label("Preparando el dictado en este dispositivo…", "Preparing on-device dictation…"),
         Stage.Opening => Label("Preparando el dictado…", "Preparing dictation…"),
         Stage.Permission => Label("Esperando acceso al micrófono…", "Waiting for microphone access…"),
         Stage.Recording => Label("Grabando", "Recording"),
+        Stage.Upload when Local => Label("Transcribiendo en este dispositivo…", "Transcribing on this device…"),
         Stage.Upload => Label("Transcribiendo…", "Transcribing…"),
         Stage.Review when checking.Value => Label("Comprobando permiso…", "Checking permission…"),
+        Stage.Review when current?.Session?.Paused == true => Label("Revisa el borrador. Al enviarlo se reanudará la guía.", "Review your draft. Sending it resumes the guide."),
         Stage.Review => Label("Revisa el borrador. Aún no se ha enviado.", "Review your draft. It hasn’t been sent."),
         _ => error.Value switch
         {
@@ -61,18 +83,17 @@ public sealed partial class DictationPanel
             "denied" => Label("Acceso al micrófono denegado. Puedes escribir.", "Microphone access denied. You can type."),
             "empty" => Label("No se detectó voz. Puedes escribir.", "No speech detected. You can type."),
             "uncertain" => Label("No se recibió el resultado. No se volverá a enviar.", "No result received. We won’t resend the clip."),
-            "" => Label("Al terminar, el audio se enviará al servicio de transcripción.", "When you finish, audio goes to the transcription service."),
+            "" => Privacy(),
             _ => Label("Dictado no disponible. Puedes escribir.", "Dictation unavailable. You can type.")
         }
     };
 
     private void Start()
     {
-        if (stage.Peek() == Stage.Review) Cancel();
         if (current is not null) return;
         try
         {
-            var run = new Run(new Capture(App, BuildId))
+            var run = new Run(new Capture(App, BuildId, Local))
             {
                 Route = service.Registry.CurrentRoute, Scopes = service.Registry.ActiveScopes
             };
@@ -125,6 +146,8 @@ public sealed partial class DictationPanel
             {
                 if (current != run || !attempt.IsCurrent) return;
                 if (audio.Length == 0) { End(run, device.Reason); return; }
+                // La grabadora termina sola cuando el usuario deja de hablar.
+                if (stage.Peek() == Stage.Recording) stage.Value = Stage.Upload;
                 if (stage.Peek() != Stage.Upload) { End(run, "invalid"); return; }
                 var result = await attempt.TranscribeAsync(new(attempt.Formats[0], audio));
                 if (current != run || !attempt.IsCurrent) return;
@@ -211,7 +234,12 @@ public sealed partial class DictationPanel
 
     internal bool Cancel()
     {
-        if (current is not { } run) return false;
+        if (current is not { } run)
+        {
+            // El aviso del intento anterior ya no viene a cuento si el usuario escribe o la guía responde.
+            if (error.Peek().Length > 0) error.Value = "";
+            return false;
+        }
         End(run, "");
         return true;
     }

@@ -1,0 +1,14 @@
+<Project Sdk="NetWasm.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>Library</OutputType>
+    <IsPackable>true</IsPackable>
+    <Description>Proveedor opcional de dictado local con TinyASR para NetWasm. Motor y modelos instalados por la aplicación.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi" />
+    <ProjectReference Include="../InteractiveAssistance.Dictation.NetWasm/InteractiveAssistance.Dictation.NetWasm.csproj" />
+    <NwUiAsset Include="tinyasr.mjs" />
+    <NwUiAsset Include="tinyasr-worker.mjs" />
+  </ItemGroup>
+</Project>

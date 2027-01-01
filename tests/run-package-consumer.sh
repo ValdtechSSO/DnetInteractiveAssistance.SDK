@@ -20,7 +20,11 @@ for package in "$feed"/*."$version".nupkg; do
 done
 
 # 2. Copia de las apps, sin nada del repositorio que las ayude a compilar.
-git ls-files -co --exclude-standard samples | while read -r f; do [[ ! -f "$f" ]] || { mkdir -p "$work/$(dirname "$f")"; cp "$f" "$work/$f"; }; done
+if [[ -e .git ]]; then
+    git ls-files -co --exclude-standard samples
+else
+    find samples -type d \( -name bin -o -name obj -o -name artifacts \) -prune -o -type f ! -name appsettings.Development.json -print
+fi | while read -r f; do [[ ! -f "$f" ]] || { mkdir -p "$work/$(dirname "$f")"; cp "$f" "$work/$f"; }; done
 python3 - "$work/samples" <<'PY'
 import pathlib, re, sys
 ids = {"FunctionalMap.Postgres": "InteractiveAssistance.FunctionalMap.Postgres"}
@@ -37,7 +41,7 @@ cat > "$work/Directory.Build.props" <<PROPS
 PROPS
 {
     echo '<Project><ItemGroup>'
-    for id in Dnet.NetWasm.Assistance InteractiveAssistance.{Browser.NetWasm,Narration.NetWasm,Dictation.NetWasm,Host,Agent,Narration.AspNetCore,Transcription.AspNetCore,Agent.OpenAI,FunctionalMap.Postgres}; do echo "<PackageVersion Include=\"$id\" Version=\"$version\" />"; done
+    for id in Dnet.NetWasm.Assistance InteractiveAssistance.{Browser.NetWasm,Narration.NetWasm,Dictation.NetWasm,Dictation.TinyASR,Host,Agent,Narration.AspNetCore,Transcription.AspNetCore,Agent.OpenAI,FunctionalMap.Postgres}; do echo "<PackageVersion Include=\"$id\" Version=\"$version\" />"; done
     for id in Dnet.NetWasm Dnet.NetWasm.Themes; do echo "<PackageVersion Include=\"$id\" Version=\"$dnet\" />"; done
     grep -E '"NwUi.Browser"' Directory.Packages.props
     echo '</ItemGroup></Project>'
@@ -59,6 +63,7 @@ cd "$work"
 cp -R "$minimal" "$minimal-plain"
 cp -R "$minimal" "$minimal-voice"
 cp -R "$minimal" "$minimal-dictation"
+cp -R "$minimal" "$minimal-tiny"
 cp -R "$minimal" "$minimal-both"
 name=tool run dotnet tool install InteractiveAssistance.FunctionalMap.Tool --version "$version" --tool-path "$work/tools" & pids=($!)
 name=client run dotnet publish "$saas/Client" -c Release -v quiet -nologo & pids+=($!)
@@ -69,8 +74,10 @@ name=voice run dotnet publish "$minimal-voice" -c Release -v quiet -nologo -p:Na
 for pid in "${pids[@]}"; do wait "$pid"; done
 name=dictation run dotnet publish "$minimal-dictation" -c Release -v quiet -nologo -p:Dictation=true & first=$!
 name=both run dotnet publish "$minimal-both" -c Release -v quiet -nologo -p:Dictation=true -p:Narration=true & second=$!
+name=tiny run dotnet publish "$minimal-tiny" -c Release -v quiet -nologo -p:Dictation=true -p:TinyASR=true & third=$!
 wait "$first"
 wait "$second"
+wait "$third"
 
 # 4. Nada del servidor llega al navegador.
 python3 - "$minimal" "$saas/Client" <<'PYTHON'
@@ -88,22 +95,27 @@ def dependencies(project):
     return packages
 
 dependencies(pathlib.Path(sys.argv[2]))
-for suffix in ("", "-plain", "-voice", "-dictation", "-both"):
+for suffix in ("", "-plain", "-voice", "-dictation", "-both", "-tiny"):
     project = pathlib.Path(sys.argv[1] + suffix)
     packages = dependencies(project)
     module = (project / "bin/Release/net10.0-netwasm/publish/browser/netwasm.page.mjs").read_text()
     for extension, marker, present in [
-        ("Narration", "AudioContext", suffix in ("-voice", "-both")),
-        ("Dictation", "getUserMedia", suffix in ("-dictation", "-both"))
+        ("Narration", "interactiveassistance.narration", suffix in ("-voice", "-both")),
+        ("Dictation", "getUserMedia", suffix in ("-dictation", "-both", "-tiny"))
     ]:
         if (f"InteractiveAssistance.{extension}.NetWasm" in packages) != present or (marker in module) != present:
             sys.exit(f"{project.name}: instalación incorrecta de {extension}")
-    if ("InteractiveAssistance.Dictation" in packages) != (suffix in ("-dictation", "-both")):
+    if ("InteractiveAssistance.Dictation" in packages) != (suffix in ("-dictation", "-both", "-tiny")):
         sys.exit(f"{project.name}: contratos de dictado inesperados")
+    tiny = "InteractiveAssistance.Dictation.TinyASR"
+    assets = project / "bin/Release/net10.0-netwasm/publish/_content" / tiny
+    expected = {"tinyasr.mjs", "tinyasr-worker.mjs"} if suffix == "-tiny" else set()
+    if (tiny in packages) != bool(expected) or {p.name for p in assets.glob("*")} != expected:
+        sys.exit(f"{project.name}: recursos inesperados de TinyASR")
     print(project.name, sorted(p for p in packages if p.startswith("InteractiveAssistance.")))
 PYTHON
 pin="$(sed -n 's/.*Include="SemaTrail.Contracts" Version="\[\([^]]*\)\]".*/\1/p' "$root/Directory.Packages.props")"
-for project in "$saas/Client" "$minimal" "$minimal-voice" "$minimal-dictation" "$minimal-both"; do
+for project in "$saas/Client" "$minimal" "$minimal-voice" "$minimal-dictation" "$minimal-both" "$minimal-tiny"; do
     [[ "$(grep -oE '"SemaTrail[^/"]*/[^"]+"' "$project/obj/project.assets.json" | sort -u)" == "\"SemaTrail.Contracts/$pin\"" ]] || fail "$project no usa el contrato nativo fijado"
 done
 ! grep -oE '"(SemaTrail[^/"]*|InteractiveAssistance\.[^/"]*|Dnet\.NetWasm\.Assistance)/' "$minimal-plain/obj/project.assets.json" || fail "La muestra sin asistencia arrastra el SDK"
